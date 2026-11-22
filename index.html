@@ -1,27 +1,29 @@
-
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark" class="dark">
 
 <head>
-    <meta name="google-site-verification" content="9EBW_-cH01XbLGEJUF7l0mSWBG5_msEwfXZEKXnQl-8">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Shreedhar G is an Electronics and Communication Engineering student and software developer. Explore his projects, technical skills, education, certifications, and portfolio.">
+    <title>Shreedhar G</title>
+    <meta name="description" content="Personal portfolio of Shreedhar G - Software Developer, Full-Stack Developer, and Electronics &amp; Communication Engineering student.">
     <meta name="author" content="Shreedhar G">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://portfolio-2ov.pages.dev/">
-    <meta name="theme-color" content="#101820">
+    <meta name="theme-color" content="#1A130E">
+
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shreedhar G Portfolio">
-    <meta property="og:title" content="Shreedhar G | ECE Student &amp; Software Developer">
-    <meta property="og:description" content="Projects, skills, education, certificates, and professional profiles of Shreedhar G.">
+    <meta property="og:title" content="Shreedhar G">
+    <meta property="og:description" content="Software Developer and Full-Stack Developer portfolio of Shreedhar G. Projects, technical skills, internship experience, and credentials.">
     <meta property="og:url" content="https://portfolio-2ov.pages.dev/">
-    <meta property="og:image" content="https://portfolio-2ov.pages.dev/images/profile_head_centered.png">
+    <meta property="og:image" content="https://portfolio-2ov.pages.dev/images/profile_shreedhar.jpg">
+
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Shreedhar G | ECE Student &amp; Software Developer">
-    <meta name="twitter:description" content="Explore Shreedhar G's engineering background, software projects, technical skills, and certifications.">
-    <meta name="twitter:image" content="https://portfolio-2ov.pages.dev/images/profile_head_centered.png">
-    <title>Shreedhar G | ECE Student &amp; Software Developer Portfolio</title>
+    <meta name="twitter:title" content="Shreedhar G">
+    <meta name="twitter:description" content="Explore Shreedhar G's software development projects, technical skills, and engineering background.">
+    <meta name="twitter:image" content="https://portfolio-2ov.pages.dev/images/profile_shreedhar.jpg?v=4">
+
+    <!-- Structured Data Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -29,638 +31,781 @@
       "@id": "https://portfolio-2ov.pages.dev/#person",
       "name": "Shreedhar G",
       "url": "https://portfolio-2ov.pages.dev/",
-      "image": "https://portfolio-2ov.pages.dev/images/profile_head_centered.png",
-      "jobTitle": "Electronics and Communication Engineering Student",
-      "description": "Electronics and Communication Engineering student interested in software development and practical digital solutions.",
+      "image": "https://portfolio-2ov.pages.dev/images/profile_shreedhar.jpg?v=5",
+      "jobTitle": "Software Developer & Full-Stack Developer",
+      "description": "Motivated and responsible Electronics and Communication Engineering student with a strong interest in software development, learning and problem-solving.",
       "email": "mailto:shreedharg405@gmail.com",
-      "sameAs": ["https://github.com/shreedharg405-sketch", "https://www.linkedin.com/in/shreedhar-g/"],
-      "knowsAbout": ["Software development", "Embedded systems", "Web development", "Electronics and communication engineering"]
+      "sameAs": [
+        "https://github.com/shreedharg405-sketch",
+        "https://linkedin.com/in/shreedhar-g"
+      ],
+      "knowsAbout": [
+        "Software Development",
+        "Full-Stack Development",
+        "FastAPI",
+        "React",
+        "Python",
+        "Java",
+        "TypeScript",
+        "MySQL",
+        "Embedded Systems",
+        "IoT"
+      ]
     }
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="alternate icon" href="favicon.ico">
+    <link rel="icon" type="image/png" href="favicon.png?v=3">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+    <link rel="alternate icon" href="favicon.ico?v=3">
 
+    <!-- Theme Initialization -->
     <script src="js/theme.js"></script>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Inter (Sans), Newsreader (Serif), JetBrains Mono (Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css?v=1788548000">
+    <link rel="stylesheet" href="css/main.css?v=1795351781045">
 </head>
 
 <body>
 
-    <!-- Mouse Spotlight -->
-    <div id="mouseSpotlight" class="mouse-spotlight"></div>
+    <!-- Interactive Top Progress Bar -->
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
 
-    <!-- Full-screen Loading Screen -->
-    <div id="loader" class="loader">
-        <div class="loader-content">
-            <div class="loader-logo">GS<span></span></div>
-            <div class="loader-bar-track">
-                <div class="loader-bar-fill"></div>
+    <!-- Site Header & Navigation -->
+    <header class="site-header" id="header">
+        <nav class="wrap site-nav" aria-label="Main navigation">
+            <a href="#home" class="site-brand">Shreedhar</a>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Toolkit</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#certificates" class="nav-link">Credentials</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </div>
-            <p class="loader-text">Loading System &amp; Database...</p>
-        </div>
-    </div>
-
-    <div id="scrollProgress" class="scroll-progress-bar"></div>
-
-    <div class="bg-effects" aria-hidden="true">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
-
-    <!-- Navbar Component -->
-    <header class="header" id="header">
-        <a href="#home" class="logo">GS<span></span></a>
-        <nav class="navbar" id="navbar">
-            <a href="#home" class="nav-link active">Home</a>
-            <a href="#about" class="nav-link">About</a>
-            <a href="#education" class="nav-link">Education</a>
-            <a href="#experience" class="nav-link">Experience</a>
-            <a href="#skills" class="nav-link">Skills</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#certificates" class="nav-link">Certificates</a>
-            <a href="#contact" class="nav-link">Contact</a>
+            <div class="nav-action">
+                <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="button">View R&eacute;sum&eacute; &rarr;</a>
+                <button class="hamburger" id="hamburger" aria-label="Open mobile menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </nav>
-        <div class="nav-actions">
-            <!-- Pill Theme Switcher Template -->
-            <button id="themeSwitchBtn" class="theme-switch" aria-label="Toggle theme" title="Toggle Light/Dark mode">
-                <span class="switch-slider">
-                    <i class="fas fa-sun" id="themeIcon"></i>
-                </span>
-            </button>
-            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
-        </div>
     </header>
 
+    <!-- Mobile Navigation Overlay -->
     <div class="mobile-nav-overlay" id="mobileNavOverlay">
         <div class="mobile-nav">
             <a href="#home" class="mobile-nav-link">Home</a>
             <a href="#about" class="mobile-nav-link">About</a>
-            <a href="#education" class="mobile-nav-link">Education</a>
-            <a href="#experience" class="mobile-nav-link">Experience</a>
-            <a href="#skills" class="mobile-nav-link">Skills</a>
+            <a href="#skills" class="mobile-nav-link">Toolkit</a>
             <a href="#projects" class="mobile-nav-link">Projects</a>
-            <a href="#certificates" class="mobile-nav-link">Certificates</a>
+            <a href="#experience" class="mobile-nav-link">Experience</a>
+            <a href="#education" class="mobile-nav-link">Education</a>
+            <a href="#certificates" class="mobile-nav-link">Credentials</a>
             <a href="#contact" class="mobile-nav-link">Contact</a>
+            <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="button fill" style="margin-top:1rem;">View R&eacute;sum&eacute; &rarr;</a>
         </div>
     </div>
-    <!-- Hero Component -->
-    <section id="home" class="home-section">
-        <div class="floating-icons">
-            <div class="float-icon float-icon-1" title="Embedded Systems" aria-label="Embedded Systems"><i
-                    class="fas fa-microchip" style="color: var(--accent-cyan);"></i></div>
-            <div class="float-icon float-icon-2" title="Web Development" aria-label="Web Development"><i
-                    class="fas fa-code" style="color: var(--accent-purple);"></i></div>
-            <div class="float-icon float-icon-3" title="HTML5" aria-label="HTML5"><i class="fab fa-html5"
-                    style="color: #e34f26;"></i></div>
-            <div class="float-icon float-icon-4" title="CSS3" aria-label="CSS3"><i class="fab fa-css3-alt"
-                    style="color: #264de4;"></i></div>
-            <div class="float-icon float-icon-5" title="JavaScript" aria-label="JavaScript"><i class="fab fa-js"
-                    style="color: #f7df1e;"></i></div>
-            <a href="https://github.com/shreedharg405-sketch" target="_blank" rel="noopener noreferrer"
-                class="float-icon float-icon-6 float-icon-link" aria-label="GitHub Profile" title="Open GitHub Profile">
-                <i class="fab fa-github" style="color: var(--text-primary);"></i>
-            </a>
-            <a href="https://linkedin.com/in/shreedhar-g" target="_blank" rel="noopener noreferrer"
-                class="float-icon float-icon-7 float-icon-link" aria-label="LinkedIn Profile"
-                title="Open LinkedIn Profile">
-                <i class="fab fa-linkedin-in" style="color: #0077b5;"></i>
-            </a>
+
+        <!-- 1. Hero Section (Atmospheric Golden-Mocha Stage & 3D Interactive Profile) -->
+    <section id="home" class="home-section section">
+        <!-- Volumetric Ambient Gold Lighting (Atmospheric reference) -->
+        <div class="hero-ambient-aura" aria-hidden="true"></div>
+        <div class="hero-light-beam" aria-hidden="true"></div>
+
+        <!-- Kinetic Floating Watermark -->
+        <div class="hero-watermark" aria-hidden="true">
+            <div class="hero-watermark-track">
+                <span class="hero-watermark-text">SOFTWARE DEVELOPER &bull; FULL-STACK ARCHITECT &bull; EMBEDDED SYSTEMS &bull;&nbsp;</span>
+                <span class="hero-watermark-text">SOFTWARE DEVELOPER &bull; FULL-STACK ARCHITECT &bull; EMBEDDED SYSTEMS &bull;&nbsp;</span>
+            </div>
         </div>
+        
 
-        <div class="home-content">
-            <div class="home-left reveal-left">
-                <div class="availability-badge"><span class="badge-pulse"></span><span>Software &amp; Web
-                        Developer</span></div>
-                <h3 class="home-greeting">Hello, I'm</h3>
-                <h1 class="home-name">SHREEDHAR G</h1>
-                <h2 class="home-role">Electronics and Communication Engineering Student</h2>
+        <div class="wrap">
+            <div class="home-content">
+                <div class="home-left">
+                    <div class="status-radar-badge">
+                        <span class="radar-dot">
+                            <span class="radar-dot-ping"></span>
+                            <span class="radar-dot-core"></span>
+                        </span>
+                        <span class="status-badge-text">Available for Software Roles <span class="badge-dot-sep">&bull;</span> 2027</span>
+                    </div>
 
-                <p class="home-description">"Passionate Electronics and Communication Engineering student with a strong interest in software development and building modern digital solutions. I enjoy creating practical applications, solving real-world problems, and continuously improving my technical skills through hands-on projects and learning."</p>
+                    <p class="eyebrow">01 &bull; Software Developer &bull; Full-Stack Developer</p>
+                    
+                    <h1 class="display home-name">Hi, I'm <em>Shreedhar G</em></h1>
 
-                <div class="home-buttons">
-                    <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary ripple-btn"><i
-                            class="fas fa-file-pdf"></i><span>View Resume</span></a>
-                    <a href="#contact" class="btn btn-outline ripple-btn"><i
-                            class="fas fa-paper-plane"></i><span>Contact Me</span></a>
-                    <a href="#projects" class="btn btn-secondary ripple-btn"><i
-                            class="fas fa-laptop-code"></i><span>View Projects</span></a>
+                    <div class="typed-role-wrap">
+                        <span style="color:var(--signal);font-weight:700;">&gt;</span>
+                        <span id="typedRole">Software Developer</span>
+                        <span class="typed-cursor"></span>
+                    </div>
+
+                    <p class="home-description">Crafting resilient full-stack web applications and practical embedded systems with clean architecture, high performance, and purposeful engineering.</p>
+                    
+                    <div class="home-actions-wrap">
+                        <div class="home-buttons">
+                            <a href="#projects" class="button fill">View Projects &rarr;</a>
+                            <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="button">View R&eacute;sum&eacute; &nearr;</a>
+                            <a href="#contact" class="button">Contact Me &rarr;</a>
+                        </div>
+
+                        <div class="home-socials">
+                            <a href="https://linkedin.com/in/shreedhar-g" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn" title="LinkedIn Profile">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/shreedharg405-sketch" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub" title="GitHub Profile">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="mailto:shreedharg405@gmail.com" class="social-icon" aria-label="Email" title="Send Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Telemetry Metric Strip -->
+                    <div class="hero-stats-strip">
+                        <div class="hero-stat-item">
+                            <span class="hero-stat-val">05+</span>
+                            <span class="hero-stat-lbl">Featured Builds</span>
+                        </div>
+                        <div class="hero-stat-divider"></div>
+                        <div class="hero-stat-item">
+                            <span class="hero-stat-val">01</span>
+                            <span class="hero-stat-lbl">Industry Internship</span>
+                        </div>
+                        <div class="hero-stat-divider"></div>
+                        <div class="hero-stat-item">
+                            <span class="hero-stat-val">ECE '27</span>
+                            <span class="hero-stat-lbl">Engineering</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="home-socials">
-                    <a href="https://linkedin.com/in/shreedhar-g" target="_blank" class="social-icon"
-                        aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/shreedharg405-sketch" target="_blank" class="social-icon"
-                        aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="#contact" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <div class="home-right">
+                    <div class="profile-visual-container">
+                        <!-- Ambient Golden Halo Ring -->
+                        <div class="profile-halo-glow" aria-hidden="true"></div>
+
+                        <!-- 3D Perspective Card with Tilt Physics -->
+                        <div class="profile-card-frame tilt-card">
+                            <div class="profile-img-wrap">
+                                <img src="images/profile_shreedhar.jpg?v=5" alt="Shreedhar G">
+                                <div class="profile-shimmer-sweep"></div>
+                            </div>
+
+                            
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="home-right reveal-right">
-                <div class="profile-container">
-                    <div class="profile-ring ring-outer"></div>
-                    <div class="profile-ring ring-mid"></div>
-                    <div class="profile-ring ring-inner"></div>
-                    <div class="profile-image-wrapper">
-                        <div class="profile-image">
-                            <img src="images/profile_head_centered.png" alt="SHREEDHAR G">
+            
+    </section>
+
+    
+
+    <!-- 2. About Section (Profile & Stats) -->
+    <section id="about" class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">02 &bull; Profile</p>
+                    <h2>Engineering with <em>Purpose.</em></h2>
+                </div>
+                <p class="section-summary">Electronics &amp; Communication Engineering student passionate about full-stack web architectures and practical problem solving.</p>
+            </div>
+
+            <div class="about-wrapper">
+                <div class="about-left-col">
+                    <blockquote class="about-quote">
+                        "Motivated and responsible Electronics and Communication Engineering student with a strong interest in software development, learning and problem-solving. Experienced in working on full-stack projects and building practical applications. Adaptable, dedicated and eager to learn new technologies while continuously improving technical and professional skills."
+                    </blockquote>
+
+                    <div class="stat-grid">
+                        <div class="stat-box tilt-card">
+                            <span class="stat-num" data-count="5">05</span>
+                            <span class="stat-label">Featured Projects</span>
+                        </div>
+                        <div class="stat-box tilt-card">
+                            <span class="stat-num" data-count="1">01</span>
+                            <span class="stat-label">Internship</span>
+                        </div>
+                        <div class="stat-box tilt-card">
+                            <span class="stat-num" data-count="6">06</span>
+                            <span class="stat-label">Credentials</span>
+                        </div>
+                        <div class="stat-box tilt-card">
+                            <span class="stat-num" style="font-size:24px;">2023&ndash;27</span>
+                            <span class="stat-label">B.E. ECE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-right-col">
+                    <div class="info-list-card tilt-card">
+                        <div class="info-row">
+                            <span class="label">Name</span>
+                            <span class="val">Shreedhar G</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Location</span>
+                            <span class="val">Chennai, Tamil Nadu, India</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Degree</span>
+                            <span class="val">B.E. ECE (2023&ndash;2027)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">College</span>
+                            <span class="val">Prince Shri Venkateshwara Padmavathy Engg College</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Email</span>
+                            <span class="val"><a href="mailto:shreedharg405@gmail.com" style="color:var(--signal);border-bottom:1px solid var(--line-strong);">shreedharg405@gmail.com</a></span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <!-- About Component -->
-    <section id="about" class="about-section">
-        <h2 class="heading reveal-up">About <span>Me</span></h2>
-        <p class="section-subtitle reveal-up">Get to know my engineering background &amp; goals</p>
 
-        <div class="about-wrapper">
-            <div class="about-left-col">
-                <div class="about-profile-card glass-card reveal-left">
-                    <div class="about-avatar">
-                        <div class="about-avatar-inner">
-                            <img src="images/profile_head_centered.png" alt="SHREEDHAR G">
-                        </div>
-                    </div>
-                    <h3>SHREEDHAR G</h3>
-                    <p class="about-role-tag">Electronics and Communication Engineering Student</p>
+    <!-- 3. Technical Skills Section (Toolkit) -->
+    <section id="skills" class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">03 &bull; Toolkit</p>
+                    <h2>Tools change. <em>Thinking scales.</em></h2>
                 </div>
-
-                <div class="stats-grid reveal-left">
-                    <div class="stat-card glass-card">
-                        <span class="stat-number">6</span>
-                        <span class="stat-label">Major Projects</span>
-                    </div>
-                    <div class="stat-card glass-card">
-                        <span class="stat-number">1</span>
-                        <span class="stat-label">Internship</span>
-                    </div>
-                    <div class="stat-card glass-card">
-                        <span class="stat-number">6</span>
-                        <span class="stat-label">Certificates</span>
-                    </div>
-                    <div class="stat-card glass-card">
-                        <span class="stat-number" style="font-size:1.1rem;color:var(--accent-purple);">2023–2027</span>
-                        <span class="stat-label">Engineering</span>
-                    </div>
-                </div>
+                <p class="section-summary">Core languages, full-stack frameworks, databases, and development tooling organized by engineering discipline.</p>
             </div>
 
-            <div class="about-right-col">
-                <div class="about-content reveal-right">
-                    <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:0.5rem;">Biography &amp; Objective</h3>
-                    <p>Passionate Electronics and Communication Engineering student with a strong interest in software development and building modern digital solutions. I enjoy creating practical applications, solving real-world problems, and continuously improving my technical skills through hands-on projects and learning.</p>
+            <div class="skills-grid">
+                <!-- 1. Programming Languages -->
+                <div class="skill-card tilt-card">
+                    <div class="skill-card-head">
+                        <span class="num">01</span>
+                        <h3>Programming Languages</h3>
+                    </div>
+                    <div class="skill-tags-wrap">
+                        <span class="tag"><i class="fab fa-java" style="color:#f89820;"></i> Java</span>
+                        <span class="tag"><i class="fab fa-python" style="color:#3776ab;"></i> Python</span>
+                        <span class="tag"><i class="fas fa-terminal" style="color:#00599c;"></i> C</span>
+                        <span class="tag"><i class="fas fa-code" style="color:#004482;"></i> C++</span>
+                        <span class="tag"><i class="fab fa-js" style="color:#f7df1e;"></i> JavaScript</span>
+                    </div>
+                </div>
 
-                    <div class="info-cards">
-                        <div class="info-card glass-card">
-                            <div class="info-icon"><i class="fas fa-user"></i></div>
-                            <div class="info-text"><span class="info-label">Name</span><span
-                                    class="info-value">SHREEDHAR G</span></div>
-                        </div>
-                        <div class="info-card glass-card">
-                            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
-                            <div class="info-text"><span class="info-label">Location</span><span
-                                    class="info-value">Chennai, Tamil Nadu</span></div>
-                        </div>
-                        <div class="info-card glass-card">
-                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
-                            <div class="info-text"><span class="info-label">Email</span><span
-                                    class="info-value">shreedharg405@gmail.com</span></div>
-                        </div>
-                        <div class="info-card glass-card">
-                            <div class="info-icon"><i class="fas fa-phone"></i></div>
-                            <div class="info-text"><span class="info-label">Phone</span><span class="info-value">+91
-                                    98431 77276</span></div>
-                        </div>
+                <!-- 2. Frontend Development -->
+                <div class="skill-card tilt-card">
+                    <div class="skill-card-head">
+                        <span class="num">02</span>
+                        <h3>Frontend Development</h3>
+                    </div>
+                    <div class="skill-tags-wrap">
+                        <span class="tag"><i class="fab fa-html5" style="color:#e34f26;"></i> HTML</span>
+                        <span class="tag"><i class="fab fa-css3-alt" style="color:#1572b6;"></i> CSS</span>
+                        <span class="tag"><i class="fab fa-react" style="color:#61dafb;"></i> React</span>
+                    </div>
+                </div>
+
+                <!-- 3. Backend & Database -->
+                <div class="skill-card tilt-card">
+                    <div class="skill-card-head">
+                        <span class="num">03</span>
+                        <h3>Backend &amp; Database</h3>
+                    </div>
+                    <div class="skill-tags-wrap">
+                        <span class="tag"><i class="fas fa-bolt" style="color:#009688;"></i> FastAPI</span>
+                        <span class="tag"><i class="fas fa-network-wired" style="color:#b96552;"></i> REST APIs</span>
+                        <span class="tag"><i class="fas fa-database" style="color:#00758f;"></i> MySQL</span>
+                    </div>
+                </div>
+
+                <!-- 4. Core Concepts -->
+                <div class="skill-card tilt-card">
+                    <div class="skill-card-head">
+                        <span class="num">04</span>
+                        <h3>Core Concepts</h3>
+                    </div>
+                    <div class="skill-tags-wrap">
+                        <span class="tag"><i class="fas fa-cubes" style="color:#8b5cf6;"></i> Object-Oriented Programming</span>
+                        <span class="tag"><i class="fas fa-sitemap" style="color:#0284c7;"></i> Data Structures and Algorithms</span>
+                    </div>
+                </div>
+
+                <!-- 5. Development Tools -->
+                <div class="skill-card tilt-card">
+                    <div class="skill-card-head">
+                        <span class="num">05</span>
+                        <h3>Development Tools</h3>
+                    </div>
+                    <div class="skill-tags-wrap">
+                        <span class="tag"><i class="fas fa-code-branch" style="color:#007acc;"></i> VS Code</span>
+                        <span class="tag"><i class="fab fa-git-alt" style="color:#f05032;"></i> Git</span>
+                        <span class="tag"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="tag"><i class="fas fa-paper-plane" style="color:#ff6c37;"></i> Postman</span>
+                        <span class="tag"><i class="fas fa-server" style="color:#fb7a24;"></i> XAMPP</span>
+                        <span class="tag"><i class="fas fa-wand-magic-sparkles" style="color:#6366f1;"></i> Antigravity</span>
+                    </div>
+                </div>
+
+                <!-- 6. Cloud & Deployment -->
+                <div class="skill-card tilt-card">
+                    <div class="skill-card-head">
+                        <span class="num">06</span>
+                        <h3>Cloud &amp; Deployment</h3>
+                    </div>
+                    <div class="skill-tags-wrap">
+                        <span class="tag"><i class="fas fa-cloud" style="color:#f38020;"></i> Cloudflare</span>
+                        <span class="tag"><i class="fas fa-triangle" style="color:#000000;"></i> Vercel</span>
+                        <span class="tag"><i class="fas fa-cube" style="color:#46e3b7;"></i> Render</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <!-- Education Component -->
-    <section id="education" class="education-section">
-        <h2 class="heading reveal-up">My <span>Education</span></h2>
-        <p class="section-subtitle reveal-up">Academic qualifications &amp; background</p>
 
-        <div class="timeline-container reveal-up">
-            <div class="timeline-track">
-                <div class="timeline-item reveal-left">
-                    <div class="timeline-dot"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="timeline-body glass-card">
-                        <span class="timeline-badge">2023 – 2027</span>
-                        <h4>Prince Shri Venkateshwara Padmavathy Engineering College</h4>
-                        <p class="timeline-degree">B.E Electronics and Communication Engineering</p>
-                    </div>
+    <!-- 4. Featured Projects Section (Selected Builds) -->
+    <section id="projects" class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">04 &bull; Selected Builds</p>
+                    <h2>Things built to <em>work.</em></h2>
                 </div>
-                <div class="timeline-item reveal-left">
-                    <div class="timeline-dot"><i class="fas fa-graduation-cap"></i></div>
-                    <div class="timeline-body glass-card">
-                        <span class="timeline-badge">2022 – 2023</span>
-                        <h4>Sri Saraswathi Vidyalaya Matric Hr. Sec. School</h4>
-                        <p class="timeline-degree">Higher Secondary (HSC)</p>
+                <p class="section-summary">Practical full-stack web systems, cloud architectures, asynchronous workers, and embedded IoT hardware.</p>
+            </div>
+
+            <!-- Interactive Project Category Filter Bar -->
+            <div class="project-filters-bar">
+                <button type="button" class="project-filter-btn active" data-filter="all">All Projects (05)</button>
+                <button type="button" class="project-filter-btn" data-filter="fullstack">Full-Stack &amp; Web</button>
+                <button type="button" class="project-filter-btn" data-filter="automation">Automation &amp; APIs</button>
+                <button type="button" class="project-filter-btn" data-filter="iot">IoT &amp; Embedded</button>
+            </div>
+
+            <div class="projects-list">
+                <!-- Project 01: Poultry Flock Pro (Primary Featured) -->
+                <article class="project-entry primary-build tilt-card" data-category="fullstack agricultural">
+                    <div class="project-details">
+                        <div class="project-meta-row">
+                            <span class="project-num">01</span>
+                            <span class="tag primary-tag">Primary Featured</span>
+                            <span class="tag">Agricultural Data Management System</span>
+                        </div>
+                        <h3 class="project-entry-title">Poultry Flock Pro</h3>
+                        <p class="project-entry-desc">A full-stack poultry farm management application designed to manage bird bodyweight records, flock uniformity, farm operations and shed-wise data.</p>
+                        
+                        <div class="project-bullets">
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Farm-wise and shed-wise hierarchical data management</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Batch and weekly bodyweight tracking with flock uniformity analysis</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Supervisor data entry with Incharge and Manager dashboard portals</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Automated Excel report generation and cloud-based database deployment</span></div>
+                        </div>
+
+                        <div class="project-tags-row">
+                            <span class="tag"><i class="fab fa-react" style="color:#61dafb;"></i> React</span>
+                            <span class="tag"><i class="fas fa-code" style="color:#3178c6;"></i> TypeScript</span>
+                            <span class="tag"><i class="fab fa-css3-alt" style="color:#38bdf8;"></i> Tailwind CSS</span>
+                            <span class="tag"><i class="fas fa-bolt" style="color:#f38020;"></i> Cloudflare Workers</span>
+                            <span class="tag"><i class="fas fa-database" style="color:#f38020;"></i> Cloudflare D1</span>
+                        </div>
+
+                        <div class="project-actions-row">
+                            <a href="https://poultry-weight-tracker.pages.dev/" target="_blank" rel="noopener noreferrer" class="button fill"><i class="fas fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            <a href="https://github.com/shreedharg405-sketch/poultry-weight-tracker" target="_blank" rel="noopener noreferrer" class="button"><i class="fab fa-github"></i> GitHub Repository &rarr;</a>
+                        </div>
                     </div>
+
+                    <div class="project-visual">
+                        <img src="images/projects/poultry-flock-pro.png?v=3" alt="Poultry Flock Pro Application Mockup">
+                    </div>
+                </article>
+
+                <!-- Project 02: Student Management System -->
+                <article class="project-entry tilt-card" data-category="fullstack">
+                    <div class="project-details">
+                        <div class="project-meta-row">
+                            <span class="project-num">02</span>
+                            <span class="tag">Full-Stack Web Application</span>
+                        </div>
+                        <h3 class="project-entry-title">Student Management System</h3>
+                        <p class="project-entry-desc">A student management application designed to organize student information and simplify academic record management.</p>
+                        
+                        <div class="project-bullets">
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Role-based portal authentication for students and faculty administration</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Student admission, academic performance tracking, and course registration</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>FastAPI RESTful backend with MySQL database integrity validation</span></div>
+                        </div>
+
+                        <div class="project-tags-row">
+                            <span class="tag"><i class="fas fa-bolt" style="color:#009688;"></i> FastAPI</span>
+                            <span class="tag"><i class="fab fa-python" style="color:#3776ab;"></i> Python</span>
+                            <span class="tag"><i class="fas fa-database" style="color:#00758f;"></i> MySQL</span>
+                            <span class="tag"><i class="fas fa-cubes" style="color:#d71e00;"></i> SQLAlchemy</span>
+                            <span class="tag"><i class="fab fa-html5" style="color:#e34f26;"></i> HTML5 / CSS3</span>
+                            <span class="tag"><i class="fab fa-js" style="color:#f7df1e;"></i> JavaScript</span>
+                        </div>
+
+                        <div class="project-actions-row">
+                            <a href="https://github.com/shreedharg405-sketch/student-management-system" target="_blank" rel="noopener noreferrer" class="button fill"><i class="fab fa-github"></i> GitHub Repository &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="project-visual">
+                        <img src="images/projects/student-management-system.jpg" alt="Student Management System Interface">
+                    </div>
+                </article>
+
+                <!-- Project 03: Bulk Certificate Generation -->
+                <article class="project-entry tilt-card" data-category="automation fullstack">
+                    <div class="project-details">
+                        <div class="project-meta-row">
+                            <span class="project-num">03</span>
+                            <span class="tag">Web Application / Automation</span>
+                        </div>
+                        <h3 class="project-entry-title">Bulk Certificate Generation</h3>
+                        <p class="project-entry-desc">A certificate management application designed to simplify certificate creation and bulk generation.</p>
+                        
+                        <div class="project-bullets">
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Asynchronous decoupled worker architecture with BullMQ job queues &amp; Redis</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Batch parsing of recipient rosters from CSV and Excel</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Print-ready PDF generation with verifiable authenticity QR codes</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Automated streaming ZIP packaging for instant bulk download</span></div>
+                        </div>
+
+                        <div class="project-tags-row">
+                            <span class="tag"><i class="fab fa-node-js" style="color:#68a063;"></i> Node.js</span>
+                            <span class="tag"><i class="fas fa-code" style="color:#3178c6;"></i> TypeScript</span>
+                            <span class="tag"><i class="fas fa-server" style="color:#68a063;"></i> Express</span>
+                            <span class="tag"><i class="fas fa-layer-group" style="color:#b96552;"></i> BullMQ</span>
+                            <span class="tag"><i class="fas fa-database" style="color:#dc382d;"></i> Redis</span>
+                            <span class="tag"><i class="fas fa-robot" style="color:#00d8ff;"></i> Puppeteer</span>
+                        </div>
+
+                        <div class="project-actions-row">
+                            <a href="https://github.com/shreedharg405-sketch/bulk-certificate-generator-api" target="_blank" rel="noopener noreferrer" class="button fill"><i class="fab fa-github"></i> GitHub Repository &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="project-visual">
+                        <img src="images/projects/bulk-certificate-generator.png?v=2" alt="CertiFlow Bulk Certificate Generation Platform">
+                    </div>
+                </article>
+
+                <!-- Project 04: Smart Lume -->
+                <article class="project-entry tilt-card" data-category="iot embedded">
+                    <div class="project-details">
+                        <div class="project-meta-row">
+                            <span class="project-num">04</span>
+                            <span class="tag">IoT and Embedded Systems</span>
+                        </div>
+                        <h3 class="project-entry-title">Smart Lume</h3>
+                        <p class="project-entry-desc">A smart lighting solution that uses sensors and solar energy to improve automated lighting control and energy efficiency.</p>
+                        
+                        <div class="project-bullets">
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Dual-sensor ambient light sensing (LDR) and motion detection (PIR)</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Automated two-stage adaptive brightness control reducing power waste</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Solar panel generation with rechargeable battery storage</span></div>
+                        </div>
+
+                        <div class="project-tags-row">
+                            <span class="tag"><i class="fas fa-microchip" style="color:#00979d;"></i> Arduino</span>
+                            <span class="tag"><i class="fas fa-wifi" style="color:#e7352c;"></i> ESP32</span>
+                            <span class="tag"><i class="fas fa-sun" style="color:#f59e0b;"></i> LDR Sensor</span>
+                            <span class="tag"><i class="fas fa-person-walking" style="color:#3b82f6;"></i> PIR Sensor</span>
+                            <span class="tag"><i class="fas fa-lightbulb" style="color:#eab308;"></i> LED</span>
+                            <span class="tag"><i class="fas fa-solar-panel" style="color:#10b981;"></i> Solar Panel</span>
+                            <span class="tag"><i class="fas fa-terminal" style="color:#00599c;"></i> Embedded C</span>
+                        </div>
+                    </div>
+
+                    <div class="project-visual">
+                        <img src="images/projects/smart-lume.jpg?v=2" alt="Smart Lume IoT Hardware Setup">
+                    </div>
+                </article>
+
+                <!-- Project 05: Smart Farm Environmental Monitoring & Control System -->
+                <article class="project-entry tilt-card" data-category="iot embedded">
+                    <div class="project-details">
+                        <div class="project-meta-row">
+                            <span class="project-num">05</span>
+                            <span class="tag">IoT / Embedded Systems</span>
+                        </div>
+                        <h3 class="project-entry-title">Smart Farm Environmental Monitoring and Control System</h3>
+                        <p class="project-entry-desc">An environmental monitoring and control system designed to monitor temperature and automate ventilation and heating using sensors and relay-based control.</p>
+                        
+                        <div class="project-bullets">
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Continuous climate monitoring measuring temperature and humidity with DHT11</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Automated closed-loop relay control triggering exhaust fan ventilation and heating</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Embedded safety cutoff thresholds and real-time environment diagnostics</span></div>
+                        </div>
+
+                        <div class="project-tags-row">
+                            <span class="tag"><i class="fas fa-microchip" style="color:#00979d;"></i> Arduino Uno</span>
+                            <span class="tag"><i class="fas fa-temperature-half" style="color:#ef4444;"></i> DHT11</span>
+                            <span class="tag"><i class="fas fa-toggle-on" style="color:#10b981;"></i> Relay Module</span>
+                            <span class="tag"><i class="fas fa-fire" style="color:#f97316;"></i> Heater</span>
+                            <span class="tag"><i class="fas fa-fan" style="color:#06b6d4;"></i> Exhaust Fan</span>
+                            <span class="tag"><i class="fas fa-terminal" style="color:#00599c;"></i> Embedded C</span>
+                        </div>
+                    </div>
+
+                    <div class="project-visual">
+                        <img src="images/projects/smart-poultry-farm.jpg" alt="Smart Farm Environmental Monitoring Hardware">
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Internship Experience Section (Journey) -->
+    <section id="experience" class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">05 &bull; Journey</p>
+                    <h2>Practical <em>Industry Training.</em></h2>
+                </div>
+                <p class="section-summary">Hands-on embedded systems development, microcontrollers, and real-time firmware engineering.</p>
+            </div>
+
+            <div class="work-list">
+                <article class="work-entry tilt-card">
+                    <div class="work-header">
+                        <div>
+                            <h3 class="work-company">Adventure Technology Solutions Pvt. Ltd.</h3>
+                            <p class="work-role">Embedded Systems Trainee</p>
+                        </div>
+                        <span class="work-period">03 June 2025 &ndash; 03 July 2025</span>
+                    </div>
+
+                    <div class="work-body">
+                        <p class="work-point"><i class="fas fa-check"></i><span>Received practical training in Embedded Systems, microcontrollers, embedded architecture, fundamental hardware concepts and Embedded C.</span></p>
+                        <p class="work-point"><i class="fas fa-check"></i><span>Gained hands-on experience in hardware interfacing, system-level programming, real-time applications, circuit implementation and electronic component integration.</span></p>
+                    </div>
+
+                    <div class="work-tags">
+                        <span class="tag"><i class="fas fa-terminal" style="color:#00599c;"></i> Embedded C</span>
+                        <span class="tag"><i class="fas fa-microchip" style="color:#00979d;"></i> Microcontrollers</span>
+                        <span class="tag"><i class="fas fa-network-wired" style="color:#b96552;"></i> Hardware Interfacing</span>
+                        <span class="tag"><i class="fas fa-bolt" style="color:#f59e0b;"></i> Circuit Design</span>
+                        <span class="tag"><i class="fas fa-clock" style="color:#10b981;"></i> Real-time Systems</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Education Section (Academic Foundation) -->
+    <section id="education" class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">06 &bull; Education</p>
+                    <h2>Academic <em>Foundation.</em></h2>
+                </div>
+                <p class="section-summary">Formal coursework in engineering principles, embedded systems, and computer science fundamentals.</p>
+            </div>
+
+            <div class="edu-grid">
+                <div class="edu-card tilt-card">
+                    <span class="edu-period">2023 &ndash; 2027</span>
+                    <h3 class="edu-school">Prince Shri Venkateshwara Padmavathy Engineering College</h3>
+                    <p class="edu-degree">B.E. Electronics and Communication Engineering</p>
+                    <p style="font-size:14px;color:var(--ink-soft);line-height:1.6;">Chennai, Tamil Nadu &bull; Core studies in software engineering, embedded architectures, microcontrollers, and digital electronics.</p>
+                </div>
+
+                <div class="edu-card tilt-card">
+                    <span class="edu-period">2022 &ndash; 2023</span>
+                    <h3 class="edu-school">Sri Saraswathi Vidyalaya Matric Hr. Sec. School</h3>
+                    <p class="edu-degree">Higher Secondary Certificate (HSC)</p>
+                    <p style="font-size:14px;color:var(--ink-soft);line-height:1.6;">Krishnagiri, Tamil Nadu &bull; Higher secondary education with foundational focus in mathematics and physical sciences.</p>
                 </div>
             </div>
         </div>
     </section>
-    <!-- Experience Component -->
-    <section id="experience" class="experience-section">
-        <h2 class="heading reveal-up"><span>Internship</span></h2>
-        <p class="section-subtitle reveal-up">Industrial training &amp; internship experience</p>
 
-        <div class="experience-container reveal-up">
-            <div class="glass-card" style="padding:2rem;margin-bottom:1.5rem;">
-                <h3 style="font-size:1.3rem;font-weight:700;color:var(--text-primary);">Adventure Technology Solutions
-                    Pvt Ltd.</h3>
-                <h4 style="font-size:1rem;color:var(--accent-cyan);margin:0.2rem 0;">Embedded Systems Intern / Trainee
-                </h4>
-                <span style="font-size:0.85rem;color:var(--text-muted);"><i class="far fa-calendar-alt"></i> 03 June
-                    2025 – 03 July 2025</span>
-                <p style="font-size:0.95rem;color:var(--text-secondary);margin-top:0.8rem;line-height:1.7;">Completed
-                    Embedded Systems Internship, Worked on Real-Time Applications, Hardware Programming, Basic Circuit
-                    Implementation, Embedded Programming.</p>
-            </div>
-        </div>
-    </section>
-    <!-- Skills Component -->
-    <section id="skills" class="skills-section">
-        <h2 class="heading reveal-up">Technical <span>Skills</span></h2>
-        <p class="section-subtitle reveal-up">Proficiencies &amp; Technical Stack</p>
-
-        <div class="skills-container">
-            <div class="skill-card glass-card reveal-up">
-                <div class="skill-icon-wrap"><i class="fab fa-java"
-                        style="color:var(--accent-cyan);font-size:1.6rem;"></i></div>
-                <h3 class="skill-name">Java</h3>
-                <div class="skill-percent" style="font-size:1.1rem;font-weight:700;color:var(--accent-cyan);">82%</div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="82"></div>
+    <!-- 7. Certifications and Workshops (Credentials) -->
+    <section id="certificates" class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">07 &bull; Credentials</p>
+                    <h2>Certificates &amp; <em>Workshops.</em></h2>
                 </div>
-            </div>
-            <div class="skill-card glass-card reveal-up">
-                <div class="skill-icon-wrap"><i class="fab fa-js"
-                        style="color:var(--accent-cyan);font-size:1.6rem;"></i></div>
-                <h3 class="skill-name">JavaScript</h3>
-                <div class="skill-percent" style="font-size:1.1rem;font-weight:700;color:var(--accent-cyan);">88%</div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="88"></div>
-                </div>
-            </div>
-            <div class="skill-card glass-card reveal-up">
-                <div class="skill-icon-wrap"><i class="fab fa-react"
-                        style="color:var(--accent-cyan);font-size:1.6rem;"></i></div>
-                <h3 class="skill-name">React</h3>
-                <div class="skill-percent" style="font-size:1.1rem;font-weight:700;color:var(--accent-cyan);">88%</div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="88"></div>
-                </div>
-            </div>
-            <div class="skill-card glass-card reveal-up">
-                <div class="skill-icon-wrap"><i class="fas fa-code"
-                        style="color:var(--accent-cyan);font-size:1.5rem;"></i></div>
-                <h3 class="skill-name">C</h3>
-                <div class="skill-percent" style="font-size:1.1rem;font-weight:700;color:var(--accent-cyan);">85%</div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="85"></div>
-                </div>
-            </div>
-            <div class="skill-card glass-card reveal-up">
-                <div class="skill-icon-wrap"><i class="fas fa-laptop-code"
-                        style="color:var(--accent-cyan);font-size:1.5rem;"></i></div>
-                <h3 class="skill-name">C++</h3>
-                <div class="skill-percent" style="font-size:1.1rem;font-weight:700;color:var(--accent-cyan);">78%</div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="78"></div>
-                </div>
-            </div>
-            <div class="skill-card glass-card reveal-up">
-                <div class="skill-icon-wrap"><i class="fas fa-layer-group"
-                        style="color:var(--accent-cyan);font-size:1.5rem;"></i></div>
-                <h3 class="skill-name">Full Stack Development (FSD)</h3>
-                <div class="skill-percent" style="font-size:1.1rem;font-weight:700;color:var(--accent-cyan);">85%</div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="85"></div>
-                </div>
-            </div>
-            <div class="skill-card glass-card reveal-up">
-                <div class="skill-icon-wrap"><i class="fab fa-python"
-                        style="color:var(--accent-cyan);font-size:1.6rem;"></i></div>
-                <h3 class="skill-name">Python</h3>
-                <div class="skill-percent" style="font-size:1.1rem;font-weight:700;color:var(--accent-cyan);">85%</div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="85"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Projects Component -->
-    <section id="projects" class="projects-section">
-        <h2 class="heading reveal-up">Featured <span>Projects</span></h2>
-        <p class="section-subtitle reveal-up">Key Web &amp; Software Applications</p>
-
-        <div class="projects-container">
-            <!-- Project 01: Student Management System (SMS) -->
-            <div class="project-card glass-card reveal-up">
-                <div class="project-thumbnail">
-                    <img src="images/projects/student-management-system.jpg" alt="Student Management System (SMS)"
-                        class="project-thumb-img">
-                </div>
-                <div class="project-info">
-                    <div class="project-tags">
-                        <span class="project-tag"
-                            style="background: var(--grad-primary); color: #fff; border: none; font-weight: 700;">01</span>
-                        <span class="project-tag">HTML5</span>
-                        <span class="project-tag">CSS3</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">PHP</span>
-                        <span class="project-tag">MySQL</span>
-                    </div>
-                    <h3>01. Student Management System (SMS)</h3>
-                    <p>A comprehensive web application designed to manage student records, course registrations,
-                        department analytics, and attendance tracking efficiently with an interactive admin dashboard.
-                    </p>
-                    <div class="project-actions">
-                        <a href="https://github.com/shreedharg405-sketch" target="_blank" class="btn-sm-outline"><i
-                                class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
+                <p class="section-summary">Verified technical credentials, specialized bootcamps, and engineering workshops.</p>
             </div>
 
-            <!-- Project 02: Sovereign Awards -->
-            <div class="project-card glass-card reveal-up">
-                <div class="project-thumbnail">
-                    <img src="images/projects/awardslogo.png" alt="Sovereign Awards"
-                        class="project-thumb-img">
+            <div class="credentials-grid">
+                <div class="credential-card tilt-card">
+                    <span class="eyebrow">Diploma</span>
+                    <h3>Full Stack Development</h3>
+                    <p>Comprehensive practical training in full-stack architecture &amp; web engineering.</p>
                 </div>
-                <div class="project-info">
-                    <div class="project-tags">
-                        <span class="project-tag"
-                            style="background: var(--grad-primary); color: #fff; border: none; font-weight: 700;">02</span>
-                        <span class="project-tag">HTML5</span>
-                        <span class="project-tag">CSS3</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">Bootstrap</span>
-                        <span class="project-tag">PHP</span>
-                        <span class="project-tag">MySQL</span>
-                    </div>
-                    <h3>02. Sovereign Awards</h3>
-                    <p>A global awards and recognition platform for Crypto, Forex, Payments, and Fintech sectors.
-                        Designed around recognizing achievements, category nominations, ticket bookings, sponsorship
-                        details, and event highlights.
-                    </p>
-                    <div class="project-actions">
-                        <a href="https://github.com/shreedharg405-sketch" target="_blank" class="btn-sm-outline"><i
-                                class="fab fa-github"></i> GitHub</a>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Project 03: Student Record Management Backend -->
-            <div class="project-card glass-card reveal-up">
-                <div class="project-thumbnail">
-                    <img src="images/projects/student-record-backend.jpg" alt="Student Record Management Backend"
-                        class="project-thumb-img">
+                <div class="credential-card tilt-card">
+                    <span class="eyebrow">Practicum</span>
+                    <h3>LEAP Certificate &ndash; LPBO1 &amp; LPBO2</h3>
+                    <p>Practicum for Innovative Engineering &amp; technical fundamentals.</p>
                 </div>
-                <div class="project-info">
-                    <div class="project-tags">
-                        <span class="project-tag"
-                            style="background: var(--grad-primary); color: #fff; border: none; font-weight: 700;">03</span>
-                        <span class="project-tag">Backend</span>
-                        <span class="project-tag">REST API</span>
-                        <span class="project-tag">CRUD</span>
-                        <span class="project-tag">Data Validation</span>
-                        <span class="project-tag">Database</span>
-                    </div>
-                    <h3>03. Student Record Management Backend</h3>
-                    <p>A backend application for managing student records with API-based operations for creating,
-                        retrieving, updating, and deleting student information. The project demonstrates backend
-                        development, API handling, data validation, and structured request/response management.
-                    </p>
-                </div>
-            </div>
 
-            <!-- Project 04: Weather Application -->
-            <div class="project-card glass-card reveal-up">
-                <div class="project-thumbnail">
-                    <img src="images/projects/weather-application.jpg" alt="Weather Application"
-                        class="project-thumb-img">
+                <div class="credential-card tilt-card">
+                    <span class="eyebrow">Embedded Prototyping</span>
+                    <h3>Arduino Bootcamp</h3>
+                    <p>Microcontroller programming, sensor interfacing &amp; embedded prototyping.</p>
                 </div>
-                <div class="project-info">
-                    <div class="project-tags">
-                        <span class="project-tag"
-                            style="background: var(--grad-primary); color: #fff; border: none; font-weight: 700;">04</span>
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">Weather API</span>
-                        <span class="project-tag">REST API</span>
-                        <span class="project-tag">HTML5 / CSS3</span>
-                        <span class="project-tag">Dynamic UI</span>
-                    </div>
-                    <h3>04. Weather Application</h3>
-                    <p>A weather application that provides users with weather information through a simple and
-                        user-friendly interface. It demonstrates API integration, dynamic data handling, and presenting
-                        real-time weather information in a clean interface.
-                    </p>
-                </div>
-            </div>
 
-            <!-- Project 05: Smart Lume -->
-            <div class="project-card glass-card reveal-up">
-                <div class="project-thumbnail">
-                    <img src="images/projects/smart-lume.jpg" alt="Smart Lume"
-                        class="project-thumb-img">
-                </div>
-                <div class="project-info">
-                    <div class="project-tags">
-                        <span class="project-tag"
-                            style="background: var(--grad-primary); color: #fff; border: none; font-weight: 700;">05</span>
-                        <span class="project-tag">ESP32 / Arduino</span>
-                        <span class="project-tag">LDR</span>
-                        <span class="project-tag">PIR</span>
-                        <span class="project-tag">LED</span>
-                        <span class="project-tag">Solar Panel</span>
-                        <span class="project-tag">Battery</span>
-                        <span class="project-tag">IoT</span>
-                    </div>
-                    <h3>05. Smart Lume</h3>
-                    <p>Smart Lume is an IoT-based smart street light system that uses LDR and PIR sensors to
-                        automatically control LED lighting based on ambient light and motion. The system uses solar
-                        power and battery storage to improve energy efficiency and reduce unnecessary power consumption.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Project 06: Smart Poultry Farm Control System -->
-            <div class="project-card glass-card reveal-up">
-                <div class="project-thumbnail">
-                    <img src="images/projects/smart-poultry-farm.jpg" alt="Smart Poultry Farm Control System"
-                        class="project-thumb-img">
-                </div>
-                <div class="project-info">
-                    <div class="project-tags">
-                        <span class="project-tag"
-                            style="background: var(--grad-primary); color: #fff; border: none; font-weight: 700;">06</span>
-                        <span class="project-tag">Arduino Uno</span>
-                        <span class="project-tag">DHT11</span>
-                        <span class="project-tag">Relay Module</span>
-                        <span class="project-tag">Embedded C</span>
-                        <span class="project-tag">Embedded Systems</span>
-                    </div>
-                    <h3>06. Smart Poultry Farm Control System</h3>
-                    <p>Developed an Arduino Uno based Smart Poultry Farm Control System capable of monitoring
-                        temperature and humidity using a DHT11 sensor. Automated heater, intake fan, and exhaust fan
-                        using relay modules to maintain optimal environmental conditions and reduce manual monitoring.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Certificates Component -->
-    <section id="certificates" class="certificates-section">
-        <h2 class="heading reveal-up">Certificates &amp; <span>Workshops</span></h2>
-        <p class="section-subtitle reveal-up">Professional Credentials &amp; Technical Workshops</p>
-
-        <div class="certificates-container">
-            <div class="cert-card glass-card reveal-up">
-                <div class="cert-icon-wrap"><i class="fas fa-certificate"></i></div>
-                <div class="cert-content">
-                    <h3>Diploma Certificate in Full Stack Development</h3>
-                    <p class="cert-sub">I Shine Info Tech (Sep 2025 – Mar 2026)</p>
-                </div>
-            </div>
-            <div class="cert-card glass-card reveal-up">
-                <div class="cert-icon-wrap"><i class="fas fa-certificate"></i></div>
-                <div class="cert-content">
-                    <h3>LEAP Certificate (LPBO1 &amp; LPBO2)</h3>
-                    <p class="cert-sub">Arduino Bootcamp (2024)</p>
-                </div>
-            </div>
-            <div class="cert-card glass-card reveal-up">
-                <div class="cert-icon-wrap"><i class="fas fa-certificate"></i></div>
-                <div class="cert-content">
+                <div class="credential-card tilt-card">
+                    <span class="eyebrow">Hardware Analysis</span>
                     <h3>Reverse Engineering</h3>
-                    <p class="cert-sub">Hardware &amp; System Analysis (2024)</p>
+                    <p>System-level analysis, architecture inspection &amp; hardware debugging.</p>
                 </div>
-            </div>
-            <div class="cert-card glass-card reveal-up">
-                <div class="cert-icon-wrap"><i class="fas fa-certificate"></i></div>
-                <div class="cert-content">
-                    <h3>LEAP Certificate (LP202)</h3>
-                    <p class="cert-sub">Practicum for Innovative Engineering (2024)</p>
+
+                <div class="credential-card tilt-card">
+                    <span class="eyebrow">Operating Systems</span>
+                    <h3>QNX &ndash; Realtime Programming</h3>
+                    <p>Realtime programming for the QNX Operating System &amp; embedded kernels.</p>
                 </div>
-            </div>
-            <div class="cert-card glass-card reveal-up">
-                <div class="cert-icon-wrap"><i class="fas fa-certificate"></i></div>
-                <div class="cert-content">
-                    <h3>Machine Learning Workshop</h3>
-                    <p class="cert-sub">TECHKRITI&#039;25 IIT Kanpur (2025)</p>
-                </div>
-            </div>
-            <div class="cert-card glass-card reveal-up">
-                <div class="cert-icon-wrap"><i class="fas fa-certificate"></i></div>
-                <div class="cert-content">
-                    <h3>Ethical Hacking Workshop</h3>
-                    <p class="cert-sub">TECHKRITI&#039;25 IIT Kanpur (2025)</p>
+
+                <div class="credential-card tilt-card">
+                    <span class="eyebrow">Workshop &bull; IIT Kanpur</span>
+                    <h3>Machine Learning &amp; Ethical Hacking</h3>
+                    <p>Specialized hands-on workshop (TECHKRITI IIT Kanpur).</p>
                 </div>
             </div>
         </div>
     </section>
-    <!-- Contact Component -->
-    <section id="contact" class="contact-section">
-        <h2 class="heading reveal-up">Contact <span>Me</span></h2>
-        <p class="section-subtitle reveal-up">Send a message directly to my email inbox</p>
 
-        <div class="contact-wrapper">
-            <div class="contact-info-col reveal-left">
-                <h3>Get In Touch</h3>
-                <p class="contact-intro">Feel free to send a message. Messages are delivered directly to my email
-                    address.</p>
-
-                <div class="contact-details">
-                    <div class="contact-item glass-card">
-                        <div class="contact-icon-wrap"><i class="fas fa-envelope"></i></div>
-                        <div class="contact-item-text"><span class="contact-label"></span><span
-                                class="contact-value">shreedharg405@gmail.com</span></div>
-                    </div>
-                    <div class="contact-item glass-card">
-                        <div class="contact-icon-wrap"><i class="fas fa-phone"></i></div>
-                        <div class="contact-item-text"><span class="contact-label"></span><span
-                                class="contact-value">+91 98431 77276</span></div>
-                    </div>
-                    <div class="contact-item glass-card">
-                        <div class="contact-icon-wrap"><i class="fas fa-location-dot"></i></div>
-                        <div class="contact-item-text"><span class="contact-label"></span><span
-                                class="contact-value">Chennai, Tamil Nadu</span></div>
-                    </div>
+    <!-- 8. Contact Section (Let's Build) -->
+    <section id="contact" class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">08 &bull; Let's Build</p>
+                    <h2>Have a project or <em>opportunity in mind?</em></h2>
                 </div>
+                <p class="section-summary">Always open to discussions about software development, scalable applications, and engineering roles.</p>
             </div>
 
-            <div class="contact-form-col reveal-right">
-                <form class="contact-form glass-card" id="contactForm" novalidate>
+            <div class="contact-layout">
+                <div class="contact-aside tilt-card">
+                    <div>
+                        <h3>Get In Touch.</h3>
+                        <p style="margin-top:12px;">Feel free to send a message. Messages are delivered directly to my email address.</p>
+                    </div>
 
-                    <div class="form-group">
-                        <div class="form-row">
-                            <div class="col">
-                                <label class="form-label" for="nameInput">Full Name</label>
-                                <div class="form-field"><i class="fas fa-user field-icon"></i><input type="text"
-                                        id="nameInput" name="name" class="form-control" placeholder="Your Name"
-                                        required></div>
-                            </div>
-                            <div class="col">
-                                <label class="form-label" for="emailInput">Email Address</label>
-                                <div class="form-field"><i class="fas fa-envelope field-icon"></i><input type="email"
-                                        id="emailInput" name="email" class="form-control"
-                                        placeholder="your.email@example.com" required></div>
-                            </div>
+                    <div style="display:flex;flex-direction:column;gap:16px;">
+                        <div class="info-row" style="border-bottom:1px solid var(--line);padding-bottom:12px;">
+                            <span class="label">Email</span>
+                            <span class="val"><a href="mailto:shreedharg405@gmail.com" style="color:var(--signal);">shreedharg405@gmail.com &rarr;</a></span>
+                        </div>
+                        <div class="info-row" style="border-bottom:1px solid var(--line);padding-bottom:12px;">
+                            <span class="label">Phone</span>
+                            <span class="val">+91 98431 77276</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Location</span>
+                            <span class="val">Chennai, Tamil Nadu, India</span>
                         </div>
                     </div>
+
+                    <div style="display:flex;gap:12px;margin-top:8px;">
+                        <a href="https://linkedin.com/in/shreedhar-g" target="_blank" rel="noopener noreferrer" class="button">LinkedIn &rarr;</a>
+                        <a href="https://github.com/shreedharg405-sketch" target="_blank" rel="noopener noreferrer" class="button">GitHub &rarr;</a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="nameInput">Full Name</label>
+                            <input type="text" id="nameInput" name="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="emailInput">Email Address</label>
+                            <input type="email" id="emailInput" name="email" class="form-control" placeholder="your.email@example.com" required>
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label class="form-label" for="subjectInput">Subject</label>
-                        <div class="form-field"><i class="fas fa-tag field-icon"></i><input type="text"
-                                id="subjectInput" name="subject" class="form-control"
-                                placeholder="Subject of your message" required></div>
+                        <input type="text" id="subjectInput" name="subject" class="form-control" placeholder="Subject of your message" required>
                     </div>
+
                     <div class="form-group">
                         <label class="form-label" for="messageInput">Your Message</label>
-                        <div class="form-field form-field-textarea"><i
-                                class="fas fa-comment-dots field-icon"></i><textarea id="messageInput" name="message"
-                                class="form-control" placeholder="Write your message here..." rows="5"
-                                required></textarea></div>
+                        <textarea id="messageInput" name="message" class="form-control" placeholder="Write your message here..." rows="5" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block ripple-btn" id="submitBtn"><i
-                            class="fas fa-paper-plane"></i><span>Send Message</span></button>
+
+                    <button type="submit" class="button fill" id="submitBtn" style="align-self:flex-start;padding:12px 24px;">
+                        <span>Send Message &rarr;</span>
+                    </button>
                 </form>
             </div>
         </div>
     </section>
-    <!-- Public Footer Component -->
-    <footer class="footer">
-        <div class="footer-inner">
-            <div class="footer-logo">SHREEDHAR G<span>.</span></div>
-            <!-- <p class="footer-tagline">"Designed &amp; Developed with ❤️ using HTML, CSS &amp; JavaScript"</p> -->
-            <!-- <div class="footer-divider"></div> -->
-            <p class="footer-copy">&copy;2026 SHREEDHAR G. All Rights Reserved.</p>
+
+    <!-- 9. Editorial Site Footer -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a href="#home" class="site-brand" style="font-size:32px;display:inline-block;margin-bottom:12px;">Shreedhar</a>
+                    <p class="footer-copy">Electronics &amp; Communication Engineering student passionate about full-stack web applications, practical problem solving, and modern software engineering.</p>
+                </div>
+
+                <div>
+                    <p class="eyebrow">Explore</p>
+                    <div class="footer-list">
+                        <a href="#about">About &rarr;</a>
+                        <a href="#skills">Toolkit &rarr;</a>
+                        <a href="#projects">Selected Builds &rarr;</a>
+                        <a href="#experience">Experience &rarr;</a>
+                        <a href="#education">Education &rarr;</a>
+                        <a href="#certificates">Credentials &rarr;</a>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="eyebrow">Elsewhere</p>
+                    <div class="footer-list">
+                        <a href="https://github.com/shreedharg405-sketch" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+                        <a href="https://linkedin.com/in/shreedhar-g" target="_blank" rel="noopener noreferrer">LinkedIn &rarr;</a>
+                        <a href="mailto:shreedharg405@gmail.com">Email &rarr;</a>
+                        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">View R&eacute;sum&eacute; &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Shreedhar G. All Rights Reserved.</span>
+                <a href="#home" id="footerBackToTop" class="footer-back-to-top">Back to top &uarr;</a>
+                <span>Made with care</span>
+            </div>
         </div>
     </footer>
 
-    <button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
 
-    <script src="js/cursor.js?v=1785835000"></script>
-    <script src="js/navbar.js?v=1785835000"></script>
-    <script src="js/animation.js?v=1785835000"></script>
-    <script src="js/contact.js?v=1785835000"></script>
-    <script src="js/main.js?v=1785835000"></script>
+    <script src="js/lenis.min.js"></script>
+    <script src="js/cursor.js?v=1795350471851"></script>
+    <script src="js/navbar.js?v=1795351378908"></script>
+    <script src="js/animation.js?v=1795350471851"></script>
+    <script src="js/contact.js?v=1795350471851"></script>
+    <script src="js/main.js?v=1795350471851"></script>
 </body>
 
 </html>

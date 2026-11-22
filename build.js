@@ -16,10 +16,12 @@ const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const REQUIRED_PROJECT_IMAGES = [
     'student-management-system.jpg',
     'awardslogo.png',
+    'bulk-certificate-generator.png',
     'student-record-backend.jpg',
     'weather-application.jpg',
     'smart-lume.jpg',
-    'smart-poultry-farm.jpg'
+    'smart-poultry-farm.jpg',
+    'poultry-flock-pro.png'
 ];
 
 console.log('🔍 Checking showcase project images...');
