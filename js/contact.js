@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const messageInput = document.getElementById('messageInput');
     const googleFallbackWrap = document.getElementById('googleFallbackWrap');
     const googleFallbackBtn = document.getElementById('googleFallbackBtn');
+    const googlePopupClose = document.getElementById('googlePopupClose');
 
     if (!contactForm || !submitBtn) {
         return;
@@ -256,6 +257,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    if (googlePopupClose) {
+        googlePopupClose.addEventListener('click', () => {
+            hideGoogleFallback();
+            cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && googleFallbackWrap && !googleFallbackWrap.hidden) {
+            hideGoogleFallback();
+            cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
+        }
+    });
+
     // Clear invalid styling as user edits fields
     [nameInput, emailInput, subjectInput, messageInput].forEach((el) => {
         if (el) {
@@ -319,6 +334,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     itp_support: true
                 });
                 gsiInitializedClientId = clientId;
+            }
+
+            if (typeof document.cookie === 'string') {
+                document.cookie = 'g_state=; Max-Age=0; path=/';
             }
 
             window.google.accounts.id.prompt((notification) => {
