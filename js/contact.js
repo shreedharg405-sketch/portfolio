@@ -1,4 +1,4 @@
-// Contact Form Module - Optional Google Identity Services Verification + Cloudflare Resend API
+// Contact Form Module - Direct Google One Tap Prompt on Submit + Cloudflare Resend API
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -68,23 +68,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const subjectInput = document.getElementById('subjectInput');
     const messageInput = document.getElementById('messageInput');
 
-    const modalBackdrop = document.getElementById('contactVerifyModal');
-    const modalCloseBtn = document.getElementById('contactModalClose');
-    const modalStatus = document.getElementById('contactModalStatus');
-    const modalLoading = document.getElementById('contactModalLoading');
-    const modalLoadingText = document.getElementById('contactModalLoadingText');
-    const continueGoogleBtn = document.getElementById('continueGoogleBtn');
-    const continueManualBtn = document.getElementById('continueManualBtn');
-    const googleBtnFallback = document.getElementById('googleBtnFallback');
-    const googleBtnContainer = document.getElementById('googleBtnContainer');
-
     if (!contactForm || !submitBtn) {
         return;
     }
 
-    // In-memory state only (never store tokens or drafts in localStorage/sessionStorage)
-    let pendingDraft = null;
-    let isAuthenticating = false;
+    // In-memory state only (never store tokens or drafts in browser storage)
     let isSubmitting = false;
     let cachedGoogleClientId = null;
     let gsiLoadPromise = null;
@@ -92,6 +80,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeCredentialHandler = null;
 
     const originalSubmitBtnHTML = submitBtn.innerHTML;
+
+    function setSubmitBusy(busy, label = 'Sending...') {
+        submitBtn.disabled = busy;
+        if (busy) {
+            submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>${label}</span>`;
+        } else {
+            submitBtn.innerHTML = originalSubmitBtnHTML;
+        }
+    }
 
     function clearFieldErrors() {
         [nameInput, emailInput, subjectInput, messageInput].forEach((el) => {
@@ -133,62 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         return { name, email, subject, message };
-    }
-
-    function setModalStatus(message, variant = 'error') {
-        if (!modalStatus) return;
-        if (!message) {
-            modalStatus.hidden = true;
-            modalStatus.textContent = '';
-            modalStatus.classList.remove('is-info');
-            return;
-        }
-        modalStatus.textContent = message;
-        modalStatus.classList.toggle('is-info', variant === 'info');
-        modalStatus.hidden = false;
-    }
-
-    function setModalBusy(busy, loadingLabel = 'Processing...') {
-        if (modalLoading && modalLoadingText) {
-            modalLoading.hidden = !busy;
-            modalLoadingText.textContent = loadingLabel;
-        }
-        if (continueGoogleBtn) continueGoogleBtn.disabled = busy;
-        if (continueManualBtn) continueManualBtn.disabled = busy;
-        if (modalCloseBtn) modalCloseBtn.disabled = isSubmitting;
-    }
-
-    function hideGoogleFallback() {
-        if (googleBtnFallback) googleBtnFallback.hidden = true;
-        if (googleBtnContainer) googleBtnContainer.innerHTML = '';
-    }
-
-    function openVerificationModal(draft) {
-        pendingDraft = draft;
-        setModalStatus('');
-        hideGoogleFallback();
-        setModalBusy(false);
-
-        if (modalBackdrop) {
-            modalBackdrop.hidden = false;
-            if (continueGoogleBtn) {
-                continueGoogleBtn.focus();
-            }
-        }
-    }
-
-    function closeVerificationModal(force = false) {
-        if (isSubmitting && !force) return;
-        isAuthenticating = false;
-        activeCredentialHandler = null;
-        pendingDraft = null;
-        setModalStatus('');
-        hideGoogleFallback();
-        setModalBusy(false);
-
-        if (modalBackdrop) {
-            modalBackdrop.hidden = true;
-        }
     }
 
     function loadGoogleGsiScript() {
@@ -245,13 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function submitContactPayload(payload) {
-        if (isSubmitting) return;
-        isSubmitting = true;
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Sending...</span>`;
-        setModalBusy(true, payload.authMethod === 'google'
-            ? 'Verifying Google account & sending message...'
-            : 'Sending your message...');
+        setSubmitBusy(true, 'Sending...');
 
         try {
             const response = await fetch('/api/contact', {
@@ -268,95 +203,72 @@ document.addEventListener('DOMContentLoaded', () => {
             if (response.ok && data.success) {
                 contactForm.reset();
                 clearFieldErrors();
-                closeVerificationModal(true);
                 window.showToast(data.message || 'Thank you! Your message has been sent successfully.', 'success');
             } else {
-                const errMsg = data.message || 'Unable to send your message. Please try again.';
-                setModalStatus(errMsg, 'error');
-                window.showToast(errMsg, 'error');
+                window.showToast(data.message || 'Unable to send your message. Please try again.', 'error');
             }
         } catch (err) {
             console.error('Contact form submission fetch error:', err);
-            const fallbackErr = 'Unable to send your message. Please try again.';
-            setModalStatus(fallbackErr, 'error');
-            window.showToast(fallbackErr, 'error');
+            window.showToast('Unable to send your message. Please try again.', 'error');
         } finally {
             isSubmitting = false;
-            isAuthenticating = false;
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalSubmitBtnHTML;
-            if (modalBackdrop && !modalBackdrop.hidden) {
-                setModalBusy(false);
-            }
+            activeCredentialHandler = null;
+            setSubmitBusy(false);
         }
     }
 
-    function showRenderedGoogleButtonFallback() {
-        if (!googleBtnFallback || !googleBtnContainer || !window.google?.accounts?.id) {
-            return;
+    // Clear invalid styling as user edits fields
+    [nameInput, emailInput, subjectInput, messageInput].forEach((el) => {
+        if (el) {
+            el.addEventListener('input', () => el.classList.remove('is-invalid'));
         }
-        googleBtnContainer.innerHTML = '';
-        window.google.accounts.id.renderButton(googleBtnContainer, {
-            type: 'standard',
-            theme: 'filled_black',
-            size: 'large',
-            text: 'continue_with',
-            shape: 'pill',
-            width: 280
-        });
-        googleBtnFallback.hidden = false;
-    }
+    });
 
-    async function startGoogleVerification() {
-        if (isSubmitting || isAuthenticating || !pendingDraft) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isSubmitting) {
             return;
         }
 
-        isAuthenticating = true;
-        setModalStatus('');
-        hideGoogleFallback();
-        setModalBusy(true, 'Connecting to Google...');
+        const draft = validateContactForm();
+        if (!draft) {
+            return;
+        }
+
+        isSubmitting = true;
+        setSubmitBusy(true, 'Sending...');
 
         try {
-            const clientId = await fetchGoogleClientId();
+            const clientId = await fetchGoogleClientId().catch(() => null);
             if (!clientId) {
-                isAuthenticating = false;
-                setModalBusy(false);
-                setModalStatus('Google verification is not configured on the server yet. Please choose "Continue without Google" to send your message.', 'info');
+                await submitContactPayload({ ...draft, authMethod: 'manual' });
                 return;
             }
 
             await loadGoogleGsiScript();
-
             if (!window.google || !window.google.accounts || !window.google.accounts.id) {
-                throw new Error('Google Identity Services did not initialize properly.');
+                await submitContactPayload({ ...draft, authMethod: 'manual' });
+                return;
             }
 
-            // Capture current draft reference so cancelling/reopening never submits stale data
-            const draftForAttempt = { ...pendingDraft };
-            let attemptResolved = false;
+            let resolved = false;
+            const resolveOnce = (payload) => {
+                if (resolved) return;
+                resolved = true;
+                activeCredentialHandler = null;
+                submitContactPayload(payload);
+            };
 
             activeCredentialHandler = (response) => {
-                if (attemptResolved || !modalBackdrop || modalBackdrop.hidden) {
-                    return;
+                if (response && typeof response.credential === 'string' && response.credential) {
+                    resolveOnce({
+                        ...draft,
+                        authMethod: 'google',
+                        googleIdToken: response.credential
+                    });
+                } else {
+                    resolveOnce({ ...draft, authMethod: 'manual' });
                 }
-                if (!response || typeof response.credential !== 'string' || !response.credential) {
-                    isAuthenticating = false;
-                    setModalBusy(false);
-                    setModalStatus('Google authentication did not return a credential. Please try again or continue without Google.', 'error');
-                    return;
-                }
-
-                attemptResolved = true;
-                isAuthenticating = false;
-                hideGoogleFallback();
-                const idToken = response.credential;
-
-                submitContactPayload({
-                    ...draftForAttempt,
-                    authMethod: 'google',
-                    googleIdToken: idToken
-                });
             };
 
             if (gsiInitializedClientId !== clientId) {
@@ -375,100 +287,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 gsiInitializedClientId = clientId;
             }
 
-            setModalBusy(true, 'Waiting for Google account selection...');
-
             window.google.accounts.id.prompt((notification) => {
-                if (attemptResolved || !modalBackdrop || modalBackdrop.hidden) {
-                    return;
-                }
+                if (resolved) return;
 
                 if (notification.isDismissedMoment && notification.isDismissedMoment()) {
                     const reason = typeof notification.getDismissedReason === 'function'
                         ? notification.getDismissedReason()
                         : '';
                     if (reason !== 'credential_returned') {
-                        isAuthenticating = false;
-                        setModalBusy(false);
-                        setModalStatus('Google authentication was cancelled. You can try again or choose "Continue without Google".', 'info');
+                        resolveOnce({ ...draft, authMethod: 'manual' });
                     }
                     return;
                 }
 
                 const notDisplayed = notification.isNotDisplayed && notification.isNotDisplayed();
                 const skipped = notification.isSkippedMoment && notification.isSkippedMoment();
-
                 if (notDisplayed || skipped) {
-                    isAuthenticating = false;
-                    setModalBusy(false);
-                    showRenderedGoogleButtonFallback();
+                    resolveOnce({ ...draft, authMethod: 'manual' });
                 }
             });
         } catch (err) {
-            console.error('Google authentication initialization error:', err);
-            isAuthenticating = false;
-            setModalBusy(false);
-            setModalStatus('Unable to start Google verification. You can try again or choose "Continue without Google".', 'error');
-        }
-    }
-
-    // Clear invalid styling as user edits fields
-    [nameInput, emailInput, subjectInput, messageInput].forEach((el) => {
-        if (el) {
-            el.addEventListener('input', () => el.classList.remove('is-invalid'));
-        }
-    });
-
-    // Primary Submit Handler: validate first, then open optional verification modal
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (isSubmitting || isAuthenticating) {
-            return;
-        }
-
-        const draft = validateContactForm();
-        if (!draft) {
-            return;
-        }
-
-        openVerificationModal(draft);
-    });
-
-    if (continueGoogleBtn) {
-        continueGoogleBtn.addEventListener('click', () => {
-            startGoogleVerification();
-        });
-    }
-
-    if (continueManualBtn) {
-        continueManualBtn.addEventListener('click', () => {
-            if (isSubmitting || isAuthenticating || !pendingDraft) {
-                return;
-            }
-            const draft = { ...pendingDraft };
-            hideGoogleFallback();
-            setModalStatus('');
-            submitContactPayload({
-                ...draft,
-                authMethod: 'manual'
-            });
-        });
-    }
-
-    if (modalCloseBtn) {
-        modalCloseBtn.addEventListener('click', () => closeVerificationModal(false));
-    }
-
-    if (modalBackdrop) {
-        modalBackdrop.addEventListener('click', (e) => {
-            if (e.target === modalBackdrop) {
-                closeVerificationModal(false);
-            }
-        });
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modalBackdrop && !modalBackdrop.hidden) {
-            closeVerificationModal(false);
+            console.error('Google One Tap fallback to manual submit:', err);
+            await submitContactPayload({ ...draft, authMethod: 'manual' });
         }
     });
 });

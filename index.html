@@ -69,7 +69,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css?v=1796900000001">
+    <link rel="stylesheet" href="css/main.css?v=1796900000002">
 </head>
 
 <body>
@@ -754,49 +754,13 @@
                     <button type="submit" class="button fill" id="submitBtn" style="align-self:flex-start;padding:12px 24px;">
                         <span>Send Message &rarr;</span>
                     </button>
-                    <p class="form-privacy-note">
-                        Privacy notice: Submissions collect basic request metadata (IP address, approximate location, and browser details) for security. Optional email verification is offered only after you click Send Message.
-                    </p>
+                    <button type="submit" class="button fill" id="submitBtn" style="align-self:flex-start;padding:12px 24px;">
+                        <span>Send Message &rarr;</span>
+                    </button>
                 </form>
             </div>
         </div>
     </section>
-
-    <!-- Optional Email Verification Modal (Hidden on initial page load) -->
-    <div class="contact-modal-backdrop" id="contactVerifyModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" hidden>
-        <div class="contact-modal-card">
-            <button type="button" class="contact-modal-close" id="contactModalClose" aria-label="Close modal">&times;</button>
-            <p class="eyebrow contact-modal-eyebrow">Email Verification</p>
-            <h3 id="contactModalTitle" class="contact-modal-title">Would you like to verify your email using Google?</h3>
-            <p class="contact-modal-desc">Verifying with Google confirms your real Google account name and email in the message sent to Shreedhar. You can also send your message normally without signing in.</p>
-
-            <div class="contact-modal-status" id="contactModalStatus" role="alert" hidden></div>
-
-            <div class="contact-modal-loading" id="contactModalLoading" hidden>
-                <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
-                <span id="contactModalLoadingText">Processing...</span>
-            </div>
-
-            <div class="contact-modal-actions" id="contactModalActions">
-                <button type="button" class="button fill contact-modal-btn" id="continueGoogleBtn">
-                    <i class="fab fa-google" aria-hidden="true"></i>
-                    <span>Continue with Google</span>
-                </button>
-                <button type="button" class="button outline contact-modal-btn" id="continueManualBtn">
-                    <span>Continue without Google</span>
-                </button>
-            </div>
-
-            <div class="contact-google-fallback" id="googleBtnFallback" hidden>
-                <p class="contact-google-fallback-hint">Select your Google account below, or choose <strong>Continue without Google</strong> above:</p>
-                <div id="googleBtnContainer" class="contact-google-btn-slot"></div>
-            </div>
-
-            <p class="contact-modal-privacy">
-                Privacy Notice: Optional Google authentication shares only your verified Google name and email for this message; authentication tokens are never saved in <code>localStorage</code> or <code>sessionStorage</code>. Visitor network metadata (IP, city/country, ISP, browser/OS, and referrer) is collected on submission.
-            </p>
-        </div>
-    </div>
 
     <!-- 9. Editorial Site Footer -->
     <footer class="site-footer">
@@ -844,7 +808,7 @@
     <script src="js/cursor.js?v=1795350471851"></script>
     <script src="js/navbar.js?v=1795351378908"></script>
     <script src="js/animation.js?v=1795350471851"></script>
-    <script src="js/contact.js?v=1796900000001"></script>
+    <script src="js/contact.js?v=1796900000002"></script>
     <script src="js/main.js?v=1795350471851"></script>
 </body>
 
