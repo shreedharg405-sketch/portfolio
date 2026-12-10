@@ -1,4 +1,4 @@
-import { onRequestPost, onRequestOptions } from './api/contact.js';
+import { onRequestGet, onRequestPost, onRequestOptions } from './api/contact.js';
 
 export default {
     async fetch(request, env, ctx) {
@@ -6,15 +6,20 @@ export default {
 
         // Handle API routes
         if (url.pathname === '/api/contact') {
+            const context = {
+                request,
+                env,
+                waitUntil: (p) => (ctx && ctx.waitUntil ? ctx.waitUntil(p) : Promise.resolve(p))
+            };
+
+            if (request.method === 'GET') {
+                return onRequestGet(context);
+            }
             if (request.method === 'POST') {
-                return onRequestPost({
-                    request,
-                    env,
-                    waitUntil: (p) => (ctx && ctx.waitUntil ? ctx.waitUntil(p) : Promise.resolve(p))
-                });
+                return onRequestPost(context);
             }
             if (request.method === 'OPTIONS') {
-                return onRequestOptions();
+                return onRequestOptions(context);
             }
             return new Response(JSON.stringify({ error: 'Method Not Allowed' }), {
                 status: 405,
