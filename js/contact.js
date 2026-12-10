@@ -1,4 +1,4 @@
-// Contact Form Module - Mandatory Google Auth on Submit (One Tap + Top-Right Popup Fallback)
+// Contact Form Module - Direct Google One Tap Prompt on Submit + Cloudflare Resend API
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -67,9 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailInput = document.getElementById('emailInput');
     const subjectInput = document.getElementById('subjectInput');
     const messageInput = document.getElementById('messageInput');
-    const googleFallbackWrap = document.getElementById('googleFallbackWrap');
-    const googleFallbackBtn = document.getElementById('googleFallbackBtn');
-    const googlePopupClose = document.getElementById('googlePopupClose');
 
     if (!contactForm || !submitBtn) {
         return;
@@ -92,28 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             submitBtn.innerHTML = originalSubmitBtnHTML;
         }
-    }
-
-    function hideGoogleFallback() {
-        if (googleFallbackWrap) googleFallbackWrap.hidden = true;
-        if (googleFallbackBtn) googleFallbackBtn.innerHTML = '';
-    }
-
-    function showGoogleFallback() {
-        if (!googleFallbackWrap || !googleFallbackBtn || !window.google?.accounts?.id) {
-            return false;
-        }
-        googleFallbackBtn.innerHTML = '';
-        window.google.accounts.id.renderButton(googleFallbackBtn, {
-            type: 'standard',
-            theme: 'filled_blue',
-            size: 'large',
-            text: 'continue_with',
-            shape: 'pill',
-            width: 280
-        });
-        googleFallbackWrap.hidden = false;
-        return true;
     }
 
     function clearFieldErrors() {
@@ -242,13 +217,12 @@ document.addEventListener('DOMContentLoaded', () => {
             await loadGoogleGsiScript();
             ensureGsiInitialized(clientId);
         } catch {
-            // Silent pre-warm failure; handled explicitly on form submit
+            // Silent pre-warm failure; submit falls back cleanly to manual submission
         }
     }
 
-    async function submitVerifiedMessage(draft, googleIdToken) {
+    async function submitContactPayload(payload) {
         setSubmitBusy(true, 'Sending...');
-        hideGoogleFallback();
 
         try {
             const response = await fetch('/api/contact', {
@@ -257,11 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify({
-                    ...draft,
-                    authMethod: 'google',
-                    googleIdToken
-                })
+                body: JSON.stringify(payload)
             });
 
             const data = await response.json().catch(() => ({}));
@@ -269,7 +239,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (response.ok && data.success) {
                 contactForm.reset();
                 clearFieldErrors();
-                hideGoogleFallback();
                 window.showToast(data.message || 'Thank you! Your message has been sent successfully.', 'success');
             } else {
                 window.showToast(data.message || 'Unable to send your message. Please try again.', 'error');
@@ -284,33 +253,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function cancelSubmission(toastMessage, toastType = 'warning') {
-        isSubmitting = false;
-        activeCredentialHandler = null;
-        setSubmitBusy(false);
-        if (toastMessage) {
-            window.showToast(toastMessage, toastType);
-        }
-    }
-
     // Quietly pre-warm GIS only after the visitor starts interacting with the form (zero initial UI)
     contactForm.addEventListener('focusin', () => {
         prewarmGoogleSignIn();
     }, { once: true });
-
-    if (googlePopupClose) {
-        googlePopupClose.addEventListener('click', () => {
-            hideGoogleFallback();
-            cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
-        });
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && googleFallbackWrap && !googleFallbackWrap.hidden) {
-            hideGoogleFallback();
-            cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
-        }
-    });
 
     // Clear invalid styling as user edits fields
     [nameInput, emailInput, subjectInput, messageInput].forEach((el) => {
@@ -330,14 +276,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        hideGoogleFallback();
         isSubmitting = true;
-        setSubmitBusy(true, 'Verifying...');
+        setSubmitBusy(true, 'Sending...');
 
         try {
             const clientId = cachedGoogleClientId || await fetchGoogleClientId().catch(() => null);
             if (!clientId) {
-                cancelSubmission('Google verification is unavailable right now. Message was not sent.', 'error');
+                await submitContactPayload({ ...draft, authMethod: 'manual' });
                 return;
             }
 
@@ -346,21 +291,27 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (!ensureGsiInitialized(clientId)) {
-                cancelSubmission('Google verification failed to load. Message was not sent.', 'error');
+                await submitContactPayload({ ...draft, authMethod: 'manual' });
                 return;
             }
 
             let resolved = false;
+            const resolveOnce = (payload) => {
+                if (resolved) return;
+                resolved = true;
+                activeCredentialHandler = null;
+                submitContactPayload(payload);
+            };
 
             activeCredentialHandler = (response) => {
-                if (resolved) return;
                 if (response && typeof response.credential === 'string' && response.credential) {
-                    resolved = true;
-                    const currentDraft = validateContactForm() || draft;
-                    submitVerifiedMessage(currentDraft, response.credential);
+                    resolveOnce({
+                        ...draft,
+                        authMethod: 'google',
+                        googleIdToken: response.credential
+                    });
                 } else {
-                    resolved = true;
-                    cancelSubmission('Google confirmation is required. Message was not sent.', 'warning');
+                    resolveOnce({ ...draft, authMethod: 'manual' });
                 }
             };
 
@@ -376,8 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ? notification.getDismissedReason()
                         : '';
                     if (reason !== 'credential_returned') {
-                        resolved = true;
-                        cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
+                        resolveOnce({ ...draft, authMethod: 'manual' });
                     }
                     return;
                 }
@@ -385,18 +335,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const notDisplayed = notification.isNotDisplayed && notification.isNotDisplayed();
                 const skipped = notification.isSkippedMoment && notification.isSkippedMoment();
                 if (notDisplayed || skipped) {
-                    // Browser suppressed One Tap (e.g. FedCM cooldown): open top-right Google button popup
-                    isSubmitting = false;
-                    setSubmitBusy(false);
-                    if (!showGoogleFallback()) {
-                        activeCredentialHandler = null;
-                        window.showToast('Message not sent. Please continue with Google to send your message.', 'warning');
-                    }
+                    resolveOnce({ ...draft, authMethod: 'manual' });
                 }
             });
         } catch (err) {
-            console.error('Google verification error:', err);
-            cancelSubmission('Google verification failed. Message was not sent.', 'error');
+            console.error('Google One Tap fallback to manual submit:', err);
+            await submitContactPayload({ ...draft, authMethod: 'manual' });
         }
     });
 });

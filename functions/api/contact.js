@@ -429,38 +429,42 @@ export async function onRequestPost(context) {
             }), { status: 400, headers });
         }
 
-        const normalizedAuthMethod = authMethod === undefined ? 'google' : authMethod;
-        if (normalizedAuthMethod !== 'google') {
+        const normalizedAuthMethod = authMethod === undefined ? 'manual' : authMethod;
+        if (normalizedAuthMethod !== 'google' && normalizedAuthMethod !== 'manual') {
             return new Response(JSON.stringify({
                 success: false,
-                message: 'Google verification is required to send a message.'
-            }), { status: 401, headers });
+                message: 'Invalid authentication method.'
+            }), { status: 400, headers });
         }
 
-        const googleClientId = env && typeof env.GOOGLE_CLIENT_ID === 'string'
-            ? env.GOOGLE_CLIENT_ID.trim()
-            : '';
+        let verifiedGoogle = null;
+        let authMethodLabel = 'Manual Form Submission (No Google Sign-In)';
+        let verificationStatus = 'UNVERIFIED';
 
-        if (!googleClientId) {
-            return new Response(JSON.stringify({
-                success: false,
-                message: 'Google authentication is not configured on the server.'
-            }), { status: 500, headers });
+        if (normalizedAuthMethod === 'google') {
+            const googleClientId = env && typeof env.GOOGLE_CLIENT_ID === 'string'
+                ? env.GOOGLE_CLIENT_ID.trim()
+                : '';
+
+            if (!googleClientId) {
+                return new Response(JSON.stringify({
+                    success: false,
+                    message: 'Google authentication is not configured on the server. Please continue without Google.'
+                }), { status: 500, headers });
+            }
+
+            try {
+                verifiedGoogle = await verifyGoogleIdToken(googleIdToken, googleClientId);
+                authMethodLabel = 'Google Identity Services (ID Token Verified)';
+                verificationStatus = 'VERIFIED';
+            } catch (authErr) {
+                console.warn('Google ID token verification failed:', authErr && authErr.message);
+                return new Response(JSON.stringify({
+                    success: false,
+                    message: 'Google verification failed or expired. Please try again or continue without Google.'
+                }), { status: 401, headers });
+            }
         }
-
-        let verifiedGoogle;
-        try {
-            verifiedGoogle = await verifyGoogleIdToken(googleIdToken, googleClientId);
-        } catch (authErr) {
-            console.warn('Google ID token verification failed:', authErr && authErr.message);
-            return new Response(JSON.stringify({
-                success: false,
-                message: 'Google verification is required. Message was not sent.'
-            }), { status: 401, headers });
-        }
-
-        const authMethodLabel = 'Google Identity Services (ID Token Verified)';
-        const verificationStatus = 'VERIFIED';
 
         const apiKey = env ? env.RESEND_API_KEY : undefined;
         if (!apiKey) {
