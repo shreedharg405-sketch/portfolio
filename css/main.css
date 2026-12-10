@@ -2234,6 +2234,24 @@ html, body {
     box-shadow: 0 0 0 2px rgba(224, 108, 117, 0.22);
 }
 
+.google-fallback-wrap[hidden] {
+    display: none !important;
+}
+
+.google-fallback-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.google-fallback-note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
 .toast-container {
     position: fixed;
     right: 20px;

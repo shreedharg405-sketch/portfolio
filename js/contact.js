@@ -1,4 +1,4 @@
-// Contact Form Module - Direct Google One Tap Prompt on Submit + Cloudflare Resend API
+// Contact Form Module - Mandatory Google One Tap Authentication on Submit + Cloudflare Resend API
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -67,6 +67,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailInput = document.getElementById('emailInput');
     const subjectInput = document.getElementById('subjectInput');
     const messageInput = document.getElementById('messageInput');
+    const googleFallbackWrap = document.getElementById('googleFallbackWrap');
+    const googleFallbackBtn = document.getElementById('googleFallbackBtn');
 
     if (!contactForm || !submitBtn) {
         return;
@@ -88,6 +90,28 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             submitBtn.innerHTML = originalSubmitBtnHTML;
         }
+    }
+
+    function hideGoogleFallback() {
+        if (googleFallbackWrap) googleFallbackWrap.hidden = true;
+        if (googleFallbackBtn) googleFallbackBtn.innerHTML = '';
+    }
+
+    function showGoogleFallback() {
+        if (!googleFallbackWrap || !googleFallbackBtn || !window.google?.accounts?.id) {
+            return false;
+        }
+        googleFallbackBtn.innerHTML = '';
+        window.google.accounts.id.renderButton(googleFallbackBtn, {
+            type: 'standard',
+            theme: 'filled_blue',
+            size: 'large',
+            text: 'continue_with',
+            shape: 'pill',
+            width: 260
+        });
+        googleFallbackWrap.hidden = false;
+        return true;
     }
 
     function clearFieldErrors() {
@@ -185,8 +209,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return cachedGoogleClientId;
     }
 
-    async function submitContactPayload(payload) {
+    async function submitVerifiedMessage(draft, googleIdToken) {
         setSubmitBusy(true, 'Sending...');
+        hideGoogleFallback();
 
         try {
             const response = await fetch('/api/contact', {
@@ -195,7 +220,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify(payload)
+                body: JSON.stringify({
+                    ...draft,
+                    authMethod: 'google',
+                    googleIdToken
+                })
             });
 
             const data = await response.json().catch(() => ({}));
@@ -203,6 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (response.ok && data.success) {
                 contactForm.reset();
                 clearFieldErrors();
+                hideGoogleFallback();
                 window.showToast(data.message || 'Thank you! Your message has been sent successfully.', 'success');
             } else {
                 window.showToast(data.message || 'Unable to send your message. Please try again.', 'error');
@@ -214,6 +244,15 @@ document.addEventListener('DOMContentLoaded', () => {
             isSubmitting = false;
             activeCredentialHandler = null;
             setSubmitBusy(false);
+        }
+    }
+
+    function cancelSubmission(toastMessage, toastType = 'warning') {
+        isSubmitting = false;
+        activeCredentialHandler = null;
+        setSubmitBusy(false);
+        if (toastMessage) {
+            window.showToast(toastMessage, toastType);
         }
     }
 
@@ -235,39 +274,34 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        hideGoogleFallback();
         isSubmitting = true;
-        setSubmitBusy(true, 'Sending...');
+        setSubmitBusy(true, 'Verifying...');
 
         try {
             const clientId = await fetchGoogleClientId().catch(() => null);
             if (!clientId) {
-                await submitContactPayload({ ...draft, authMethod: 'manual' });
+                cancelSubmission('Google verification is unavailable right now. Message was not sent.', 'error');
                 return;
             }
 
             await loadGoogleGsiScript();
             if (!window.google || !window.google.accounts || !window.google.accounts.id) {
-                await submitContactPayload({ ...draft, authMethod: 'manual' });
+                cancelSubmission('Google verification failed to load. Message was not sent.', 'error');
                 return;
             }
 
             let resolved = false;
-            const resolveOnce = (payload) => {
-                if (resolved) return;
-                resolved = true;
-                activeCredentialHandler = null;
-                submitContactPayload(payload);
-            };
 
             activeCredentialHandler = (response) => {
+                if (resolved) return;
                 if (response && typeof response.credential === 'string' && response.credential) {
-                    resolveOnce({
-                        ...draft,
-                        authMethod: 'google',
-                        googleIdToken: response.credential
-                    });
+                    resolved = true;
+                    const currentDraft = validateContactForm() || draft;
+                    submitVerifiedMessage(currentDraft, response.credential);
                 } else {
-                    resolveOnce({ ...draft, authMethod: 'manual' });
+                    resolved = true;
+                    cancelSubmission('Google confirmation is required. Message was not sent.', 'warning');
                 }
             };
 
@@ -295,7 +329,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         ? notification.getDismissedReason()
                         : '';
                     if (reason !== 'credential_returned') {
-                        resolveOnce({ ...draft, authMethod: 'manual' });
+                        resolved = true;
+                        cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
                     }
                     return;
                 }
@@ -303,12 +338,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 const notDisplayed = notification.isNotDisplayed && notification.isNotDisplayed();
                 const skipped = notification.isSkippedMoment && notification.isSkippedMoment();
                 if (notDisplayed || skipped) {
-                    resolveOnce({ ...draft, authMethod: 'manual' });
+                    // Do NOT send without Google; show Google's blue button only if One Tap was suppressed by the browser
+                    isSubmitting = false;
+                    setSubmitBusy(false);
+                    if (!showGoogleFallback()) {
+                        activeCredentialHandler = null;
+                        window.showToast('Message not sent. Please continue with Google to send your message.', 'warning');
+                    }
                 }
             });
         } catch (err) {
-            console.error('Google One Tap fallback to manual submit:', err);
-            await submitContactPayload({ ...draft, authMethod: 'manual' });
+            console.error('Google verification error:', err);
+            cancelSubmission('Google verification failed. Message was not sent.', 'error');
         }
     });
 });
