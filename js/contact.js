@@ -1,4 +1,4 @@
-// Contact Form Module - One-Click Google One Tap Authentication on Submit + Cloudflare Resend API
+// Contact Form Module - Mandatory Google Auth on Submit (One Tap + Top-Right Popup Fallback)
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -67,6 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailInput = document.getElementById('emailInput');
     const subjectInput = document.getElementById('subjectInput');
     const messageInput = document.getElementById('messageInput');
+    const googleFallbackWrap = document.getElementById('googleFallbackWrap');
+    const googleFallbackBtn = document.getElementById('googleFallbackBtn');
+    const googlePopupClose = document.getElementById('googlePopupClose');
 
     if (!contactForm || !submitBtn) {
         return;
@@ -78,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let gsiLoadPromise = null;
     let gsiInitializedClientId = null;
     let activeCredentialHandler = null;
+    let prewarmStarted = false;
 
     const originalSubmitBtnHTML = submitBtn.innerHTML;
 
@@ -88,6 +92,28 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             submitBtn.innerHTML = originalSubmitBtnHTML;
         }
+    }
+
+    function hideGoogleFallback() {
+        if (googleFallbackWrap) googleFallbackWrap.hidden = true;
+        if (googleFallbackBtn) googleFallbackBtn.innerHTML = '';
+    }
+
+    function showGoogleFallback() {
+        if (!googleFallbackWrap || !googleFallbackBtn || !window.google?.accounts?.id) {
+            return false;
+        }
+        googleFallbackBtn.innerHTML = '';
+        window.google.accounts.id.renderButton(googleFallbackBtn, {
+            type: 'standard',
+            theme: 'filled_blue',
+            size: 'large',
+            text: 'continue_with',
+            shape: 'pill',
+            width: 280
+        });
+        googleFallbackWrap.hidden = false;
+        return true;
     }
 
     function clearFieldErrors() {
@@ -185,8 +211,44 @@ document.addEventListener('DOMContentLoaded', () => {
         return cachedGoogleClientId;
     }
 
+    function ensureGsiInitialized(clientId) {
+        if (!clientId || !window.google?.accounts?.id) {
+            return false;
+        }
+        if (gsiInitializedClientId !== clientId) {
+            window.google.accounts.id.initialize({
+                client_id: clientId,
+                callback: (res) => {
+                    if (typeof activeCredentialHandler === 'function') {
+                        activeCredentialHandler(res);
+                    }
+                },
+                auto_select: false,
+                cancel_on_tap_outside: true,
+                use_fedcm_for_prompt: true,
+                itp_support: true
+            });
+            gsiInitializedClientId = clientId;
+        }
+        return true;
+    }
+
+    async function prewarmGoogleSignIn() {
+        if (prewarmStarted) return;
+        prewarmStarted = true;
+        try {
+            const clientId = await fetchGoogleClientId();
+            if (!clientId) return;
+            await loadGoogleGsiScript();
+            ensureGsiInitialized(clientId);
+        } catch {
+            // Silent pre-warm failure; handled explicitly on form submit
+        }
+    }
+
     async function submitVerifiedMessage(draft, googleIdToken) {
         setSubmitBusy(true, 'Sending...');
+        hideGoogleFallback();
 
         try {
             const response = await fetch('/api/contact', {
@@ -207,6 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (response.ok && data.success) {
                 contactForm.reset();
                 clearFieldErrors();
+                hideGoogleFallback();
                 window.showToast(data.message || 'Thank you! Your message has been sent successfully.', 'success');
             } else {
                 window.showToast(data.message || 'Unable to send your message. Please try again.', 'error');
@@ -230,6 +293,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Quietly pre-warm GIS only after the visitor starts interacting with the form (zero initial UI)
+    contactForm.addEventListener('focusin', () => {
+        prewarmGoogleSignIn();
+    }, { once: true });
+
+    if (googlePopupClose) {
+        googlePopupClose.addEventListener('click', () => {
+            hideGoogleFallback();
+            cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && googleFallbackWrap && !googleFallbackWrap.hidden) {
+            hideGoogleFallback();
+            cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
+        }
+    });
+
     // Clear invalid styling as user edits fields
     [nameInput, emailInput, subjectInput, messageInput].forEach((el) => {
         if (el) {
@@ -248,18 +330,22 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        hideGoogleFallback();
         isSubmitting = true;
         setSubmitBusy(true, 'Verifying...');
 
         try {
-            const clientId = await fetchGoogleClientId().catch(() => null);
+            const clientId = cachedGoogleClientId || await fetchGoogleClientId().catch(() => null);
             if (!clientId) {
                 cancelSubmission('Google verification is unavailable right now. Message was not sent.', 'error');
                 return;
             }
 
-            await loadGoogleGsiScript();
-            if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+            if (!window.google?.accounts?.id) {
+                await loadGoogleGsiScript();
+            }
+
+            if (!ensureGsiInitialized(clientId)) {
                 cancelSubmission('Google verification failed to load. Message was not sent.', 'error');
                 return;
             }
@@ -277,22 +363,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     cancelSubmission('Google confirmation is required. Message was not sent.', 'warning');
                 }
             };
-
-            if (gsiInitializedClientId !== clientId) {
-                window.google.accounts.id.initialize({
-                    client_id: clientId,
-                    callback: (res) => {
-                        if (typeof activeCredentialHandler === 'function') {
-                            activeCredentialHandler(res);
-                        }
-                    },
-                    auto_select: true,
-                    cancel_on_tap_outside: true,
-                    use_fedcm_for_prompt: true,
-                    itp_support: true
-                });
-                gsiInitializedClientId = clientId;
-            }
 
             if (typeof document.cookie === 'string') {
                 document.cookie = 'g_state=; Max-Age=0; path=/';
@@ -315,8 +385,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 const notDisplayed = notification.isNotDisplayed && notification.isNotDisplayed();
                 const skipped = notification.isSkippedMoment && notification.isSkippedMoment();
                 if (notDisplayed || skipped) {
-                    resolved = true;
-                    cancelSubmission('Google sign-in popup was blocked or in cooldown by your browser. Please allow Google sign-in in the address bar and try again.', 'warning');
+                    // Browser suppressed One Tap (e.g. FedCM cooldown): open top-right Google button popup
+                    isSubmitting = false;
+                    setSubmitBusy(false);
+                    if (!showGoogleFallback()) {
+                        activeCredentialHandler = null;
+                        window.showToast('Message not sent. Please continue with Google to send your message.', 'warning');
+                    }
                 }
             });
         } catch (err) {
