@@ -1,4 +1,4 @@
-// Contact Form Module - Direct Google One Tap Prompt on Submit + Cloudflare Resend API
+// Contact Form Module - Mandatory Google One Tap Prompt on Submit + Cloudflare Resend API
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -217,11 +217,11 @@ document.addEventListener('DOMContentLoaded', () => {
             await loadGoogleGsiScript();
             ensureGsiInitialized(clientId);
         } catch {
-            // Silent pre-warm failure; submit falls back cleanly to manual submission
+            // Silent pre-warm failure; handled explicitly on submit
         }
     }
 
-    async function submitContactPayload(payload) {
+    async function submitVerifiedMessage(draft, googleIdToken) {
         setSubmitBusy(true, 'Sending...');
 
         try {
@@ -231,7 +231,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify(payload)
+                body: JSON.stringify({
+                    ...draft,
+                    authMethod: 'google',
+                    googleIdToken
+                })
             });
 
             const data = await response.json().catch(() => ({}));
@@ -250,6 +254,15 @@ document.addEventListener('DOMContentLoaded', () => {
             isSubmitting = false;
             activeCredentialHandler = null;
             setSubmitBusy(false);
+        }
+    }
+
+    function cancelSubmission(toastMessage, toastType = 'warning') {
+        isSubmitting = false;
+        activeCredentialHandler = null;
+        setSubmitBusy(false);
+        if (toastMessage) {
+            window.showToast(toastMessage, toastType);
         }
     }
 
@@ -277,12 +290,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         isSubmitting = true;
-        setSubmitBusy(true, 'Sending...');
+        setSubmitBusy(true, 'Verifying...');
 
         try {
             const clientId = cachedGoogleClientId || await fetchGoogleClientId().catch(() => null);
             if (!clientId) {
-                await submitContactPayload({ ...draft, authMethod: 'manual' });
+                cancelSubmission('Google verification is unavailable right now. Message was not sent.', 'error');
                 return;
             }
 
@@ -291,27 +304,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (!ensureGsiInitialized(clientId)) {
-                await submitContactPayload({ ...draft, authMethod: 'manual' });
+                cancelSubmission('Google verification failed to load. Message was not sent.', 'error');
                 return;
             }
 
             let resolved = false;
-            const resolveOnce = (payload) => {
-                if (resolved) return;
-                resolved = true;
-                activeCredentialHandler = null;
-                submitContactPayload(payload);
-            };
 
             activeCredentialHandler = (response) => {
+                if (resolved) return;
                 if (response && typeof response.credential === 'string' && response.credential) {
-                    resolveOnce({
-                        ...draft,
-                        authMethod: 'google',
-                        googleIdToken: response.credential
-                    });
+                    resolved = true;
+                    submitVerifiedMessage(draft, response.credential);
                 } else {
-                    resolveOnce({ ...draft, authMethod: 'manual' });
+                    resolved = true;
+                    cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
                 }
             };
 
@@ -327,7 +333,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         ? notification.getDismissedReason()
                         : '';
                     if (reason !== 'credential_returned') {
-                        resolveOnce({ ...draft, authMethod: 'manual' });
+                        resolved = true;
+                        cancelSubmission('Message not sent. Please continue with Google to send your message.', 'warning');
                     }
                     return;
                 }
@@ -335,12 +342,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 const notDisplayed = notification.isNotDisplayed && notification.isNotDisplayed();
                 const skipped = notification.isSkippedMoment && notification.isSkippedMoment();
                 if (notDisplayed || skipped) {
-                    resolveOnce({ ...draft, authMethod: 'manual' });
+                    resolved = true;
+                    cancelSubmission('Message not sent. Please allow Google sign-in and continue with Google to send your message.', 'warning');
                 }
             });
         } catch (err) {
-            console.error('Google One Tap fallback to manual submit:', err);
-            await submitContactPayload({ ...draft, authMethod: 'manual' });
+            console.error('Google verification error:', err);
+            cancelSubmission('Google verification failed. Message was not sent.', 'error');
         }
     });
 });
