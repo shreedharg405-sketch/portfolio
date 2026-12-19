@@ -7,6 +7,9 @@
     "directory": "./dist",
     "binding": "ASSETS"
   },
+  "vars": {
+    "GOOGLE_CLIENT_ID": "943931516284-5civro2m0pqi7lk411i9nfpoehoq1ojl.apps.googleusercontent.com"
+  },
   "observability": {
     "enabled": true
   }

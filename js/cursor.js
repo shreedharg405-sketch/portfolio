@@ -7,6 +7,102 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+    // 0. Custom Motion-Trail Circle Cursor (Glowing Dot + 3 Spring-Glide Terracotta Rings)
+    if (isFinePointer) {
+        const dot = document.createElement('div');
+        dot.className = 'custom-cursor-dot';
+        dot.setAttribute('aria-hidden', 'true');
+
+        const ringConfigs = [
+            { cls: 'custom-cursor-ring ring-lead', lerp: 0.22 },
+            { cls: 'custom-cursor-ring ring-trail-1', lerp: 0.13 },
+            { cls: 'custom-cursor-ring ring-trail-2', lerp: 0.08 }
+        ];
+
+        const rings = ringConfigs.map(cfg => {
+            const el = document.createElement('div');
+            el.className = cfg.cls;
+            el.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(el);
+            return { el, lerp: cfg.lerp, x: -100, y: -100 };
+        });
+
+        document.body.appendChild(dot);
+
+        let mouseX = -100;
+        let mouseY = -100;
+        let isActivated = false;
+        let rafId = null;
+
+        const interactiveSel = 'a, button, [role="button"], .portal-rail-btn, .social-icon, .project-entry.is-portal-ahead, .deck-dot, .filter-btn';
+        const textInputSel = 'input, textarea, select, [contenteditable="true"]';
+
+        function animateRings() {
+            let leadX = mouseX;
+            let leadY = mouseY;
+            rings.forEach((r, idx) => {
+                const targetX = idx === 0 ? mouseX : leadX;
+                const targetY = idx === 0 ? mouseY : leadY;
+                r.x += (targetX - r.x) * r.lerp;
+                r.y += (targetY - r.y) * r.lerp;
+                r.el.style.transform = `translate3d(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+                leadX = r.x;
+                leadY = r.y;
+            });
+            rafId = requestAnimationFrame(animateRings);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+
+            if (!isActivated) {
+                isActivated = true;
+                rings.forEach(r => { r.x = mouseX; r.y = mouseY; });
+                document.body.classList.add('has-custom-cursor');
+                if (!rafId) rafId = requestAnimationFrame(animateRings);
+            }
+
+            dot.classList.remove('is-hidden');
+            rings.forEach(r => r.el.classList.remove('is-hidden'));
+        }, { passive: true });
+
+        document.addEventListener('mouseover', (e) => {
+            const target = e.target;
+            if (!target || !target.closest) return;
+            const isText = !!target.closest(textInputSel);
+            const isInteractive = !isText && !!target.closest(interactiveSel);
+            rings.forEach(r => {
+                r.el.classList.toggle('is-hover', isInteractive);
+                r.el.classList.toggle('is-text', isText);
+            });
+            dot.classList.toggle('is-hover', isInteractive);
+            dot.classList.toggle('is-text', isText);
+        }, { passive: true });
+
+        document.addEventListener('mousedown', () => {
+            rings.forEach(r => r.el.classList.add('is-pressed'));
+            dot.classList.add('is-pressed');
+        }, { passive: true });
+
+        document.addEventListener('mouseup', () => {
+            rings.forEach(r => r.el.classList.remove('is-pressed'));
+            dot.classList.remove('is-pressed');
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+            dot.classList.add('is-hidden');
+            rings.forEach(r => r.el.classList.add('is-hidden'));
+        });
+
+        document.addEventListener('mouseenter', () => {
+            if (!isActivated) return;
+            dot.classList.remove('is-hidden');
+            rings.forEach(r => r.el.classList.remove('is-hidden'));
+        });
+    }
+
     // 1. Dynamic Card Border Glow & 3D Holographic Tilt
     const interactiveCards = document.querySelectorAll(
         '.tilt-card, .project-entry, .profile-card-frame, .skill-card, .work-entry, .edu-card, .credential-card, .stat-box'
@@ -34,6 +130,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.style.setProperty('--card-mouse-x', `${leftX}px`);
                 card.style.setProperty('--card-mouse-y', `${topY}px`);
 
+                // Project deck cards manage their own 3D stacked transform
+                if (card.classList.contains('project-entry')) return;
+
                 // 3D Perspective Tilt calculation
                 const centerX = leftX - bounds.width / 2;
                 const centerY = topY - bounds.height / 2;
@@ -45,15 +144,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
             card.addEventListener('mouseenter', () => {
                 bounds = card.getBoundingClientRect();
-                card.style.transition = 'transform 0.12s ease-out, border-color 0.25s, box-shadow 0.25s';
+                if (!card.classList.contains('project-entry')) {
+                    card.style.transition = 'transform 0.12s ease-out, border-color 0.25s, box-shadow 0.25s';
+                }
                 card.classList.add('is-tilting');
             });
 
             card.addEventListener('mousemove', onMouseMove);
 
             card.addEventListener('mouseleave', () => {
-                card.style.transition = 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s';
-                card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                if (!card.classList.contains('project-entry')) {
+                    card.style.transition = 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s';
+                    card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                }
                 card.classList.remove('is-tilting');
                 bounds = null;
             });
@@ -63,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Elastic Magnetic Attraction on Interactive Buttons
     if (isFinePointer) {
         const magneticElements = document.querySelectorAll(
-            '.button, .social-icon, .theme-toggle, .project-filter-btn, .footer-back-to-top, .back-to-top'
+            '.button, .social-icon, .theme-toggle, .project-filter-btn, .deck-nav-btn, .footer-back-to-top, .back-to-top'
         );
 
         magneticElements.forEach(btn => {

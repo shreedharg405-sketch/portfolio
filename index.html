@@ -9,19 +9,17 @@
     <meta name="author" content="Shreedhar G">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://portfolio-2ov.pages.dev/">
-    <meta name="theme-color" content="#1A130E">
+    <meta name="theme-color" content="#000000">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shreedhar G Portfolio">
     <meta property="og:title" content="Shreedhar G">
     <meta property="og:description" content="Software Developer and Full-Stack Developer portfolio of Shreedhar G. Projects, technical skills, internship experience, and credentials.">
     <meta property="og:url" content="https://portfolio-2ov.pages.dev/">
-    <meta property="og:image" content="https://portfolio-2ov.pages.dev/images/profile_shreedhar.jpg">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Shreedhar G">
     <meta name="twitter:description" content="Explore Shreedhar G's software development projects, technical skills, and engineering background.">
-    <meta name="twitter:image" content="https://portfolio-2ov.pages.dev/images/profile_shreedhar.jpg?v=4">
 
     <!-- Structured Data Schema -->
     <script type="application/ld+json">
@@ -31,7 +29,6 @@
       "@id": "https://portfolio-2ov.pages.dev/#person",
       "name": "Shreedhar G",
       "url": "https://portfolio-2ov.pages.dev/",
-      "image": "https://portfolio-2ov.pages.dev/images/profile_shreedhar.jpg?v=5",
       "jobTitle": "Software Developer & Full-Stack Developer",
       "description": "Motivated and responsible Electronics and Communication Engineering student with a strong interest in software development, learning and problem-solving.",
       "email": "mailto:shreedharg405@gmail.com",
@@ -60,7 +57,7 @@
     <link rel="alternate icon" href="favicon.ico?v=3">
 
     <!-- Theme Initialization -->
-    <script src="js/theme.js"></script>
+    <script src="js/theme.js?v=8"></script>
 
     <!-- Google Fonts: Inter (Sans), Newsreader (Serif), JetBrains Mono (Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +66,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="css/main.css?v=1795351781045">
+    <link rel="stylesheet" href="css/main.css?v=cursor_3">
 </head>
 
 <body>
@@ -115,9 +112,9 @@
         </div>
     </div>
 
-        <!-- 1. Hero Section (Atmospheric Golden-Mocha Stage & 3D Interactive Profile) -->
+    <!-- 1. Hero Section (Left Details + Clean Ambient Background) -->
     <section id="home" class="home-section section">
-        <!-- Volumetric Ambient Gold Lighting (Atmospheric reference) -->
+        <!-- Volumetric Ambient Lighting -->
         <div class="hero-ambient-aura" aria-hidden="true"></div>
         <div class="hero-light-beam" aria-hidden="true"></div>
 
@@ -128,7 +125,6 @@
                 <span class="hero-watermark-text">SOFTWARE DEVELOPER &bull; FULL-STACK ARCHITECT &bull; EMBEDDED SYSTEMS &bull;&nbsp;</span>
             </div>
         </div>
-        
 
         <div class="wrap">
             <div class="home-content">
@@ -176,7 +172,7 @@
                     <!-- Quick Telemetry Metric Strip -->
                     <div class="hero-stats-strip">
                         <div class="hero-stat-item">
-                            <span class="hero-stat-val">05+</span>
+                            <span class="hero-stat-val">06+</span>
                             <span class="hero-stat-lbl">Featured Builds</span>
                         </div>
                         <div class="hero-stat-divider"></div>
@@ -192,28 +188,11 @@
                     </div>
                 </div>
 
-                <div class="home-right">
-                    <div class="profile-visual-container">
-                        <!-- Ambient Golden Halo Ring -->
-                        <div class="profile-halo-glow" aria-hidden="true"></div>
-
-                        <!-- 3D Perspective Card with Tilt Physics -->
-                        <div class="profile-card-frame tilt-card">
-                            <div class="profile-img-wrap">
-                                <img src="images/profile_shreedhar.jpg?v=5" alt="Shreedhar G">
-                                <div class="profile-shimmer-sweep"></div>
-                            </div>
-
-                            
-                        </div>
-                    </div>
-                </div>
+                <!-- Right Side: Intentionally kept empty -->
+                <div class="home-right-3d hero-right-empty" aria-hidden="true"></div>
             </div>
-
-            
+        </div>
     </section>
-
-    
 
     <!-- 2. About Section (Profile & Stats) -->
     <section id="about" class="section">
@@ -234,15 +213,15 @@
 
                     <div class="stat-grid">
                         <div class="stat-box tilt-card">
-                            <span class="stat-num" data-count="5">05</span>
+                            <span class="stat-num">06</span>
                             <span class="stat-label">Featured Projects</span>
                         </div>
                         <div class="stat-box tilt-card">
-                            <span class="stat-num" data-count="1">01</span>
+                            <span class="stat-num">01</span>
                             <span class="stat-label">Internship</span>
                         </div>
                         <div class="stat-box tilt-card">
-                            <span class="stat-num" data-count="6">06</span>
+                            <span class="stat-num">06</span>
                             <span class="stat-label">Credentials</span>
                         </div>
                         <div class="stat-box tilt-card">
@@ -379,8 +358,9 @@
     </section>
 
     <!-- 4. Featured Projects Section (Selected Builds) -->
-    <section id="projects" class="section">
-        <div class="wrap">
+    <section id="projects" class="section projects-scroll-section" data-project-effect="14">
+        <div class="projects-sticky-track" id="projectsTrack">
+        <div class="wrap projects-sticky-pin" id="projectsStickyPin">
             <div class="section-head">
                 <div>
                     <p class="eyebrow">04 &bull; Selected Builds</p>
@@ -389,17 +369,11 @@
                 <p class="section-summary">Practical full-stack web systems, cloud architectures, asynchronous workers, and embedded IoT hardware.</p>
             </div>
 
-            <!-- Interactive Project Category Filter Bar -->
-            <div class="project-filters-bar">
-                <button type="button" class="project-filter-btn active" data-filter="all">All Projects (05)</button>
-                <button type="button" class="project-filter-btn" data-filter="fullstack">Full-Stack &amp; Web</button>
-                <button type="button" class="project-filter-btn" data-filter="automation">Automation &amp; APIs</button>
-                <button type="button" class="project-filter-btn" data-filter="iot">IoT &amp; Embedded</button>
-            </div>
-
-            <div class="projects-list">
+            <div class="projects-deck-stage">
+                <div class="projects-3d-floor" aria-hidden="true"></div>
+                <div class="projects-list projects-deck" id="projectsDeck">
                 <!-- Project 01: Poultry Flock Pro (Primary Featured) -->
-                <article class="project-entry primary-build tilt-card" data-category="fullstack agricultural">
+                <article class="project-entry primary-build" data-category="fullstack agricultural">
                     <div class="project-details">
                         <div class="project-meta-row">
                             <span class="project-num">01</span>
@@ -425,8 +399,7 @@
                         </div>
 
                         <div class="project-actions-row">
-                            <a href="https://poultry-weight-tracker.pages.dev/" target="_blank" rel="noopener noreferrer" class="button fill"><i class="fas fa-arrow-up-right-from-square"></i> Live Demo</a>
-                            <a href="https://github.com/shreedharg405-sketch/poultry-weight-tracker" target="_blank" rel="noopener noreferrer" class="button"><i class="fab fa-github"></i> GitHub Repository &rarr;</a>
+                            <a href="https://github.com/shreedharg405-sketch/poultry-weight-tracker" target="_blank" rel="noopener noreferrer" class="button fill"><i class="fab fa-github"></i> GitHub Repository &rarr;</a>
                         </div>
                     </div>
 
@@ -436,7 +409,7 @@
                 </article>
 
                 <!-- Project 02: Student Management System -->
-                <article class="project-entry tilt-card" data-category="fullstack">
+                <article class="project-entry" data-category="fullstack">
                     <div class="project-details">
                         <div class="project-meta-row">
                             <span class="project-num">02</span>
@@ -471,7 +444,7 @@
                 </article>
 
                 <!-- Project 03: Bulk Certificate Generation -->
-                <article class="project-entry tilt-card" data-category="automation fullstack">
+                <article class="project-entry" data-category="automation fullstack">
                     <div class="project-details">
                         <div class="project-meta-row">
                             <span class="project-num">03</span>
@@ -497,7 +470,8 @@
                         </div>
 
                         <div class="project-actions-row">
-                            <a href="https://github.com/shreedharg405-sketch/bulk-certificate-generator-api" target="_blank" rel="noopener noreferrer" class="button fill"><i class="fab fa-github"></i> GitHub Repository &rarr;</a>
+                            <a href="https://bulk-certificate-generator-api.pages.dev/" target="_blank" rel="noopener noreferrer" class="button fill"><i class="fas fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            <a href="https://github.com/shreedharg405-sketch/bulk-certificate-generator-api" target="_blank" rel="noopener noreferrer" class="button"><i class="fab fa-github"></i> GitHub Repository &rarr;</a>
                         </div>
                     </div>
 
@@ -506,11 +480,49 @@
                     </div>
                 </article>
 
-                <!-- Project 04: Smart Lume -->
-                <article class="project-entry tilt-card" data-category="iot embedded">
+                <!-- Project 04: EventPulse — Event Ticket Booking System -->
+                <article class="project-entry" data-category="fullstack">
                     <div class="project-details">
                         <div class="project-meta-row">
                             <span class="project-num">04</span>
+                            <span class="tag">Full-Stack Web Application</span>
+                        </div>
+                        <h3 class="project-entry-title">EventPulse &mdash; Event Ticket Booking System</h3>
+                        <p class="project-entry-desc">A full-stack event ticket booking platform featuring interactive 3D auditorium seat selection, concurrency-safe bookings, Razorpay payments, and QR-based digital passes.</p>
+                        
+                        <div class="project-bullets">
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Interactive 3D auditorium seat selection with real-time seat availability</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>JWT authentication, concurrency-safe booking locks, and idempotent APIs</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Razorpay payment integration with QR-based digital ticket generation</span></div>
+                            <div class="project-bullet"><i class="fas fa-check"></i><span>Camera-based QR ticket validation for fast event entry verification</span></div>
+                        </div>
+
+                        <div class="project-tags-row">
+                            <span class="tag"><i class="fab fa-react" style="color:#61dafb;"></i> React</span>
+                            <span class="tag"><i class="fas fa-code" style="color:#3178c6;"></i> TypeScript</span>
+                            <span class="tag"><i class="fab fa-node-js" style="color:#68a063;"></i> Node.js</span>
+                            <span class="tag"><i class="fas fa-server" style="color:#68a063;"></i> Express.js</span>
+                            <span class="tag"><i class="fas fa-database" style="color:#336791;"></i> PostgreSQL</span>
+                            <span class="tag"><i class="fas fa-cube" style="color:#a35e47;"></i> Three.js</span>
+                            <span class="tag"><i class="fas fa-qrcode" style="color:#9c9a9a;"></i> QR &amp; Razorpay</span>
+                        </div>
+
+                        <div class="project-actions-row">
+                            <a href="https://event-ticket-booking.pages.dev/" target="_blank" rel="noopener noreferrer" class="button fill"><i class="fas fa-arrow-up-right-from-square"></i> Live Demo</a>
+                            <a href="https://github.com/shreedharg405-sketch/Event-Ticket-Booking" target="_blank" rel="noopener noreferrer" class="button"><i class="fab fa-github"></i> GitHub Repository &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="project-visual">
+                        <img src="images/projects/event-ticket-booking.png?v=1" alt="EventPulse Event Ticket Booking System">
+                    </div>
+                </article>
+
+                <!-- Project 05: Smart Lume -->
+                <article class="project-entry" data-category="iot embedded">
+                    <div class="project-details">
+                        <div class="project-meta-row">
+                            <span class="project-num">05</span>
                             <span class="tag">IoT and Embedded Systems</span>
                         </div>
                         <h3 class="project-entry-title">Smart Lume</h3>
@@ -538,11 +550,11 @@
                     </div>
                 </article>
 
-                <!-- Project 05: Smart Farm Environmental Monitoring & Control System -->
-                <article class="project-entry tilt-card" data-category="iot embedded">
+                <!-- Project 06: Smart Farm Environmental Monitoring & Control System -->
+                <article class="project-entry" data-category="iot embedded">
                     <div class="project-details">
                         <div class="project-meta-row">
-                            <span class="project-num">05</span>
+                            <span class="project-num">06</span>
                             <span class="tag">IoT / Embedded Systems</span>
                         </div>
                         <h3 class="project-entry-title">Smart Farm Environmental Monitoring and Control System</h3>
@@ -568,7 +580,13 @@
                         <img src="images/projects/smart-poultry-farm.jpg" alt="Smart Farm Environmental Monitoring Hardware">
                     </div>
                 </article>
+                </div>
             </div>
+
+            <div class="deck-footer">
+                <div class="deck-dots" id="deckDots" aria-label="Select project slide"></div>
+            </div>
+        </div>
         </div>
     </section>
 
@@ -794,7 +812,6 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 Shreedhar G. All Rights Reserved.</span>
                 <a href="#home" id="footerBackToTop" class="footer-back-to-top">Back to top &uarr;</a>
-                <span>Made with care</span>
             </div>
         </div>
     </footer>
@@ -802,10 +819,10 @@
     <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
 
     <script src="js/lenis.min.js"></script>
-    <script src="js/cursor.js?v=1795350471851"></script>
-    <script src="js/navbar.js?v=1795351378908"></script>
-    <script src="js/animation.js?v=1795350471851"></script>
-    <script src="js/contact.js?v=1795350471851"></script>
+    <script src="js/cursor.js?v=cursor_2"></script>
+    <script src="js/navbar.js?v=1797616000001"></script>
+    <script src="js/animation.js?v=fx14_4"></script>
+    <script src="js/contact.js?v=1797000000010"></script>
     <script src="js/main.js?v=1795350471851"></script>
 </body>
 

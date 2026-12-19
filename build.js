@@ -14,14 +14,12 @@ const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 // 1. Mandatory Project Images Verification
 const REQUIRED_PROJECT_IMAGES = [
+    'poultry-flock-pro.png',
     'student-management-system.jpg',
-    'awardslogo.png',
     'bulk-certificate-generator.png',
-    'student-record-backend.jpg',
-    'weather-application.jpg',
+    'event-ticket-booking.png',
     'smart-lume.jpg',
-    'smart-poultry-farm.jpg',
-    'poultry-flock-pro.png'
+    'smart-poultry-farm.jpg'
 ];
 
 console.log('🔍 Checking showcase project images...');
@@ -108,8 +106,17 @@ copyRecursiveSync(path.join(ROOT_DIR, 'css'), path.join(DIST_DIR, 'css'));
 copyRecursiveSync(path.join(ROOT_DIR, 'js'), path.join(DIST_DIR, 'js'));
 copyRecursiveSync(path.join(ROOT_DIR, 'images'), path.join(DIST_DIR, 'images'));
 copyRecursiveSync(path.join(ROOT_DIR, 'assets'), path.join(DIST_DIR, 'assets'));
+if (fs.existsSync(path.join(ROOT_DIR, 'models'))) {
+    copyRecursiveSync(path.join(ROOT_DIR, 'models'), path.join(DIST_DIR, 'models'));
+}
 if (fs.existsSync(path.join(ROOT_DIR, 'public'))) {
     copyRecursiveSync(path.join(ROOT_DIR, 'public'), path.join(DIST_DIR, 'public'));
+}
+// Publish scroll-scrubbed frame sequence at /frames/ regardless of source folder.
+if (fs.existsSync(path.join(ROOT_DIR, 'frames'))) {
+    copyRecursiveSync(path.join(ROOT_DIR, 'frames'), path.join(DIST_DIR, 'frames'));
+} else if (fs.existsSync(path.join(ROOT_DIR, 'public', 'frames'))) {
+    copyRecursiveSync(path.join(ROOT_DIR, 'public', 'frames'), path.join(DIST_DIR, 'frames'));
 }
 
 // Publish search engine files at the deployed site root.
